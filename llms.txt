@@ -1,0 +1,25 @@
+# Meloduo
+
+> A free music studio (DAW) in the browser. An external AI agent, any MCP client, edits the project open in the user's tab. The user sees every edit with its reason, and one click undoes the agent's whole turn.
+
+A personal project, still in progress. Desktop Chrome or Edge; phones and tablets are not supported yet. No account and no server: projects stay in the browser. The agent cannot hear: it renders the track and reads loudness, peaks, the spectrum and warnings.
+
+## Connect an agent
+
+1. Needs Node.js 20 or newer and an MCP client. Tested with Claude Code and Cline.
+2. Add the stdio server `npx -y @meloduo/mcp`. Claude Code: `claude mcp add meloduo -- npx -y @meloduo/mcp`. On native Windows, if the client cannot start it: `cmd /c npx -y @meloduo/mcp`.
+3. Start a new client session. The first start downloads the package.
+4. The user opens https://meloduo.github.io/app/, clicks "Connect agent" in the agent panel, allows access to local devices if the browser asks, and clicks once in the tab so the browser allows sound.
+5. Check with get_project_state: name the project's tempo and channels. Producer guides: the get_guide tool.
+
+## Links
+
+- [Setup and troubleshooting](https://raw.githubusercontent.com/meloduo/meloduo-agent/main/README.md): clients, ports, common errors
+- [Agent skills](https://github.com/meloduo/meloduo-agent/tree/main/skills): produce, sound design, mix; SKILL.md format
+- [Bridge on npm](https://www.npmjs.com/package/@meloduo/mcp): @meloduo/mcp
+- [Open the studio](https://meloduo.github.io/app/)
+
+## Optional
+
+- [Privacy](https://meloduo.github.io/privacy.html): what leaves the computer
+- [Licenses](https://meloduo.github.io/licenses.txt)

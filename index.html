@@ -5,16 +5,23 @@
 <meta name="google-site-verification" content="tbBEuJRsktVzKbs0zWNwHEaid8Tt6kUqgvfY365qU2o" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meloduo: a free browser studio your AI agent edits live</title>
-<meta name="description" content="A free music studio in your browser: no account, no DAW to buy. Your AI agent writes notes, designs sounds and mixes in the project open in your tab while you watch, and one click undoes its whole turn.">
+<meta name="description" content="A free music studio in your browser. Your AI agent writes notes, designs sounds and mixes in your open project, and one click undoes its whole turn.">
+<link rel="canonical" href="https://meloduo.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meloduo">
 <meta property="og:title" content="Meloduo: a free browser studio your AI agent edits live">
 <meta property="og:description" content="Free, no account. Your AI agent edits the project open in your tab, explains every edit, and one click undoes its whole turn.">
 <meta property="og:image" content="https://meloduo.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Meloduo: a piano roll with notes written by an AI agent, the reason for each edit and an Undo turn button">
 <meta property="og:url" content="https://meloduo.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1117">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Meloduo","url":"https://meloduo.github.io/"},{"@type":"WebApplication","name":"Meloduo","url":"https://meloduo.github.io/app/","description":"A free music studio in your browser. Your AI agent writes notes, designs sounds and mixes in your open project, and one click undoes its whole turn.","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux","browserRequirements":"Desktop Chrome or Edge","image":"https://meloduo.github.io/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ilya Shumchenko"},"sameAs":["https://github.com/meloduo/meloduo-agent","https://www.npmjs.com/package/@meloduo/mcp"]}]}</script>
 <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face { font-family: 'Geist'; src: url(geist.woff2) format('woff2'); font-weight: 100 900; font-display: optional; }
@@ -28,7 +35,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; color-scheme: dark; scrollbar-color: var(--line) transparent; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 'Geist', system-ui, sans-serif; overflow-x: hidden; }
 a { color: var(--you); text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--you); outline-offset: 3px; border-radius: 6px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, .vol:focus-visible { outline: 2px solid var(--you); outline-offset: 3px; border-radius: 6px; }
 .wrap { max-width: 1120px; margin-inline: auto; padding-inline: 24px; }
 .prose { max-width: 62ch; }
 .dim { color: var(--dim); }
@@ -97,8 +104,8 @@ h1 { font-size: clamp(42px, 7vw, 88px); line-height: 0.98; letter-spacing: -0.04
 .rack span.now { outline: 1px solid #ffffffaa; outline-offset: 1px; }
 .rack span.on.now { background: #a5f4f6; }
 .feed { border-left: 1px solid var(--line); padding: 14px 16px; font-size: 14px; display: flex; flex-direction: column; gap: 12px; }
-.feed h3 { font-size: 13px; font-weight: 600; color: var(--dim); margin: 0; display: flex; justify-content: space-between; }
-.feed h3 .who { color: var(--agent); }
+.feed .feed-title { font-size: 13px; font-weight: 600; color: var(--dim); margin: 0; display: flex; justify-content: space-between; }
+.feed .who { color: var(--agent); }
 .feed ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; min-height: 210px; }
 .feed li { border-left: 2px solid var(--agent); padding: 2px 0 2px 10px; color: var(--soft); transition: opacity .35s, transform .35s; }
 .feed li.hidden { opacity: 0; transform: translateX(8px); }
@@ -163,6 +170,18 @@ ol.steps p { color: var(--dim); margin: 0; }
 .lists ul { margin: 0; padding-left: 18px; color: var(--soft); }
 .lists li { margin: 4px 0; }
 
+/* New studio features, one small window each */
+.shows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.win.show { display: flex; flex-direction: column; border-top-color: var(--you); }
+.show .win-bar { flex-wrap: wrap; min-height: 48px; }
+.show h3 { margin: 0; font-size: 15px; }
+.show svg { display: block; width: 100%; height: auto; background: #12151c; }
+.show text { fill: var(--dim); font-size: 11px; }
+.show text.on { fill: var(--text); font-weight: 600; }
+.show p:not(.vh) { color: var(--dim); font-size: 15px; margin: 0; padding: 12px 14px 14px; }
+@media (max-width: 920px) { .shows { grid-template-columns: minmax(0, 1fr); } }
+.pick { display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line); }
+
 /* Set up */
 .setup { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 56px; }
 ol.how { list-style: none; counter-reset: h; margin: 0; padding: 0; display: grid; gap: 26px; }
@@ -180,6 +199,7 @@ pre { margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywh
 .clients button:hover { color: var(--text); }
 .clients button[aria-selected="true"] { color: var(--text); background: var(--panel-2); border-color: #3d9bff88; }
 .btn.small { padding: 9px 14px; font-size: 14px; }
+.win-note { font-size: 14px; margin: 10px 0 0; }
 code { font: 0.9em ui-monospace, 'Cascadia Code', Consolas, monospace; background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
 pre code { background: none; padding: 0; }
 
@@ -299,12 +319,12 @@ pre code { background: none; padding: 0; }
 .limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 56px; margin-top: 28px; padding: 0; list-style: none; }
 .limits li { padding-left: 16px; border-left: 2px solid var(--line); color: var(--soft); }
 .limits b { color: var(--text); font-weight: 600; }
-details { border-bottom: 1px solid var(--line); padding: 16px 0; max-width: 760px; }
-summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+#limits details { border-bottom: 1px solid var(--line); padding: 16px 0; max-width: 760px; }
+#limits summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: '+'; color: var(--dim); font-weight: 400; font-size: 22px; line-height: 1; transition: transform .2s; }
-details[open] summary::after { transform: rotate(45deg); }
-details p { color: var(--dim); margin: 10px 0 0; }
+#limits summary::after { content: '+'; color: var(--dim); font-weight: 400; font-size: 22px; line-height: 1; transition: transform .2s; }
+#limits details[open] summary::after { transform: rotate(45deg); }
+#limits details p { color: var(--dim); margin: 10px 0 0; }
 
 .closing { text-align: center; padding: 120px 0 0; }
 .closing h2 { max-width: 18ch; margin: 0 auto 24px; }
@@ -373,8 +393,8 @@ kbd { font: 600 11px/1 'Geist', system-ui, sans-serif; color: var(--soft); backg
 .tabs button.done i { border-color: var(--agent); color: var(--agent); }
 .tabs button.busy i { border-color: var(--agent); color: var(--agent); animation: dot 1s infinite; }
 .tracksw { margin: 0 0 8px auto; display: flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--bg); border: 1px solid var(--line); flex-shrink: 0; }
-.tracksw button { border: 0; background: transparent; color: var(--dim); font: 600 13px/1 'Geist', system-ui, sans-serif; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
-.tracksw button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); }
+.tracksw button, .pick button { border: 0; background: transparent; color: var(--dim); font: 600 13px/1 'Geist', system-ui, sans-serif; padding: 6px 10px; border-radius: 6px; cursor: pointer; }
+.tracksw button[aria-pressed="true"], .pick button[aria-pressed="true"] { background: var(--panel-2); color: var(--text); }
 .scenes { min-width: 0; position: relative; }
 .scene[hidden] { display: none; }
 .feed-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -394,7 +414,7 @@ kbd { font: 600 11px/1 'Geist', system-ui, sans-serif; color: var(--soft); backg
 .seg span { padding: 3px 8px; border-radius: 5px; color: var(--dim); font-size: 12px; }
 .seg span.on { background: var(--panel-2); color: var(--text); box-shadow: 0 0 0 1px #1ed48a88 inset; }
 .synth { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; padding: 14px 16px 16px; }
-.synth h4 { margin: 0 0 10px; font-size: 13px; color: var(--soft); font-weight: 650; }
+.synth .synth-title { margin: 0 0 10px; font-size: 13px; color: var(--soft); font-weight: 650; }
 .knobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 4px; }
 .fx .knobs { grid-template-columns: 1fr; padding: 12px 8px; }
 .fx.off .knob { opacity: .45; }
@@ -498,6 +518,24 @@ button.share, .touch-note, .touch-only { display: none; }
   button.share { display: inline-flex; }
   .touch-note { display: block; margin: 16px 0 0; font-size: 14px; color: var(--dim); }
 }
+/* Audit fixes: skip link, section menu, swipe cue, setup actions, touch targets, focus */
+.skip { position: absolute; left: 16px; top: -60px; z-index: 30; padding: 10px 16px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--you); color: var(--text); }
+.skip:focus { top: 12px; }
+details.jump { display: none; position: relative; }
+details.jump summary { list-style: none; color: var(--dim); cursor: pointer; padding: 10px 0; }
+details.jump summary::-webkit-details-marker { display: none; }
+details.jump summary::after { content: ' ▾'; }
+details.jump div { position: absolute; right: 0; top: 100%; display: grid; min-width: 200px; padding: 6px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; }
+details.jump:not([open]) div { display: none; }
+details.jump div a { padding: 10px 12px; border-radius: 6px; color: var(--soft); }
+@media (max-width: 920px) { details.jump { display: block; } nav.links { gap: 16px; } }
+.swipe { display: none; margin: 24px 0 -20px; font-size: 14px; }
+#why.scrolls .swipe { display: block; }
+#why.scrolls .compare-scroll:not(.end) { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+ul.acts { margin: 0; padding-left: 18px; }
+ul.acts li { margin: 4px 0; }
+.fb-body:focus-within { box-shadow: inset 0 0 0 2px var(--you); }
+@media (pointer: coarse) { .pick button, .tracksw button, .copy { min-height: 44px; } .clients button { min-height: 44px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -506,6 +544,7 @@ button.share, .touch-note, .touch-only { display: none; }
 <script async src="/app/analytics.js"></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="./" aria-label="Meloduo home">
@@ -518,13 +557,14 @@ button.share, .touch-note, .touch-only { display: none; }
       <a class="hide-sm" href="#privacy">Privacy</a>
       <a class="hide-sm" href="#roadmap">Roadmap</a>
       <a class="hide-sm" href="#talk">Feedback</a>
+      <details class="jump"><summary>Sections</summary><div><a href="#roll">Demo</a><a href="#why">Why</a><a href="#inside">Studio</a><a href="#setup">Connect</a><a href="#privacy">Privacy</a><a href="#roadmap">Roadmap</a><a href="#talk">Feedback</a><a href="#limits">Know before you start</a></div></details>
       <a class="pill open-app" href="app/">Open the app</a>
       <button class="pill share" type="button">Send link</button>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <div class="wrap hero">
     <h1>A free browser studio your AI agent edits live.</h1>
     <p class="lede">Meloduo is a free music studio in your browser: no account, no DAW to buy. Connect the AI agent you already use: it writes notes, shapes sounds and mixes in the project open in your tab. You see every edit and the reason for it. One click undoes its whole turn.</p>
@@ -539,11 +579,11 @@ button.share, .touch-note, .touch-only { display: none; }
     <figure class="roll studio" id="roll" aria-label="One track, five stages of the agent's work. Press Play to hear it.">
       <div class="stages">
         <div class="tabs" role="tablist" aria-label="Production stages">
-          <button role="tab" aria-selected="true" data-scene="write"><i>1</i>Write</button>
-          <button role="tab" aria-selected="false" data-scene="sound"><i>2</i>Sound</button>
-          <button role="tab" aria-selected="false" data-scene="arrange"><i>3</i>Arrange</button>
-          <button role="tab" aria-selected="false" data-scene="mix"><i>4</i>Mix</button>
-          <button role="tab" aria-selected="false" data-scene="master"><i>5</i>Master</button>
+          <button role="tab" aria-selected="true" data-scene="write" id="tab-write" aria-controls="scene-write"><i>1</i>Write</button>
+          <button role="tab" aria-selected="false" data-scene="sound" id="tab-sound" aria-controls="scene-sound"><i>2</i>Sound</button>
+          <button role="tab" aria-selected="false" data-scene="arrange" id="tab-arrange" aria-controls="scene-arrange"><i>3</i>Arrange</button>
+          <button role="tab" aria-selected="false" data-scene="mix" id="tab-mix" aria-controls="scene-mix"><i>4</i>Mix</button>
+          <button role="tab" aria-selected="false" data-scene="master" id="tab-master" aria-controls="scene-master"><i>5</i>Master</button>
         </div>
         <div class="tracksw" role="group" aria-label="Demo track">
           <button type="button" data-track="lofi" aria-pressed="true">Lofi keys</button>
@@ -560,11 +600,11 @@ button.share, .touch-note, .touch-only { display: none; }
       </div>
       <div class="roll-body">
         <div class="scenes">
-          <div class="scene" data-scene="write">
+          <div class="scene" role="tabpanel" id="scene-write" aria-labelledby="tab-write" data-scene="write">
             <svg class="grid" id="grid" viewBox="0 0 684 336" aria-hidden="true"></svg>
             <div class="rack" id="rack" aria-hidden="true"></div>
           </div>
-          <div class="scene" data-scene="sound" hidden>
+          <div class="scene" role="tabpanel" id="scene-sound" aria-labelledby="tab-sound" data-scene="sound" hidden>
             <div class="sound">
               <div class="win">
                 <div class="win-bar"><span class="led"></span><b>Synth</b><span class="seg"><span class="on">Main</span><span>Tables</span><span>Filters</span><span>Modulation</span><span>Arp</span></span><span class="dim right" id="preset"></span></div>
@@ -576,10 +616,10 @@ button.share, .touch-note, .touch-only { display: none; }
               </div>
             </div>
           </div>
-          <div class="scene" data-scene="arrange" hidden>
+          <div class="scene" role="tabpanel" id="scene-arrange" aria-labelledby="tab-arrange" data-scene="arrange" hidden>
             <svg class="playlist" id="playlist" viewBox="0 0 684 300" aria-hidden="true"></svg>
           </div>
-          <div class="scene" data-scene="mix" hidden>
+          <div class="scene" role="tabpanel" id="scene-mix" aria-labelledby="tab-mix" data-scene="mix" hidden>
             <div class="mixer">
               <div class="strips" id="strips"></div>
               <div class="inserts">
@@ -591,7 +631,7 @@ button.share, .touch-note, .touch-only { display: none; }
               </div>
             </div>
           </div>
-          <div class="scene" data-scene="master" hidden>
+          <div class="scene" role="tabpanel" id="scene-master" aria-labelledby="tab-master" data-scene="master" hidden>
             <div class="report" id="report" aria-label="Render report of the master">
               <div class="row"><span class="dim">render_preview · whole song</span><span class="dim" id="tp"></span></div>
               <div style="margin-top:6px"><span class="big" id="lufs">—</span><span class="unit">LUFS</span></div>
@@ -604,7 +644,7 @@ button.share, .touch-note, .touch-only { display: none; }
           </div>
         </div>
         <div class="feed">
-          <h3><span>Agent turn</span><span class="who" id="turn-state"></span></h3>
+          <p class="feed-title"><span>Agent turn</span><span class="who" id="turn-state"></span></p>
           <ol id="feed"></ol>
           <div class="feed-actions">
             <button class="undo" id="undo" type="button" disabled>Undo turn</button>
@@ -621,7 +661,7 @@ button.share, .touch-note, .touch-only { display: none; }
   <section class="wrap" id="why">
     <h2>A generator gives you a file. Meloduo gives you a project.</h2>
     <p class="prose dim">Song generators are fast, but the result is hard to change: to fix the bass you often regenerate the song. A DAW gives you full control, and weeks of learning before the first track. AI features inside big DAWs help with parts. Meloduo lets the agent you already use work on the whole project, next to you.</p>
-    <div class="compare-scroll"><table class="compare">
+    <p class="swipe dim">Swipe to compare →</p><div class="compare-scroll"><table class="compare">
       <thead><tr><th scope="col"></th><th scope="col" class="us">Meloduo</th><th scope="col">A song generator</th><th scope="col">A DAW on your own</th><th scope="col">AI features in a DAW</th></tr></thead>
       <tbody>
         <tr><th scope="row">A first draft in minutes</th><td class="us yes">Yes</td><td class="yes">Yes</td><td>No</td><td>For parts</td></tr>
@@ -642,18 +682,39 @@ button.share, .touch-note, .touch-only { display: none; }
     <div class="shelf">
       <div class="inst" style="--c: var(--you)"><h3><span class="chip"></span>Meloduo Synth</h3><p>Oscillators, wavetables, filters, modulation, an arpeggiator and presets.</p></div>
       <div class="inst" style="--c: var(--teal)"><h3><span class="chip"></span>Drums</h3><p>Acoustic and electronic engines with ready kits and a step sequencer.</p></div>
-      <div class="inst" style="--c: var(--green)"><h3><span class="chip"></span>Guitar</h3><p>A guitar voice with strums and its own amp.</p></div>
+      <div class="inst" style="--c: var(--green)"><h3><span class="chip"></span>Guitar</h3><p>Guitar and bass voices with strums, amp models, cabinets and pedals.</p></div>
       <div class="inst" style="--c: var(--violet)"><h3><span class="chip"></span>808</h3><p>A melodic 808 with glide, drive and presence.</p></div>
-      <div class="inst" style="--c: #7cc4ff"><h3><span class="chip"></span>Sampler</h3><p>Your own audio: import files, link sound folders, drag sounds into the Playlist.</p></div>
+      <div class="inst" style="--c: #7cc4ff"><h3><span class="chip"></span>Sampler</h3><p>Your own audio: import it, stretch it to the tempo, slice breaks and vocals.</p></div>
       <div class="inst soon" style="--c: var(--dim)"><h3>More on the way</h3><p>New instruments and effects, deeper versions of these, and VST plugins through a desktop app.</p></div>
+    </div>
+    <div class="shows">
+      <div class="win show">
+        <div class="win-bar"><h3>Slice a break</h3><span class="pick right" role="group" aria-label="Note order"><button type="button" data-v="0" aria-pressed="true" data-alt="The break&#39;s slices play in the order they were recorded.">As recorded</button><button type="button" data-v="1" aria-pressed="false" data-alt="The same slices play in a new order.">Rearranged</button></span></div>
+        <svg viewBox="0 0 360 180" aria-hidden="true"><path d="M12.0 23.7h2.1v36.6h-2.1zM15.5 24.7h2.1v34.5h-2.1zM19.0 31.1h2.1v21.9h-2.1zM22.5 36.4h2.1v11.2h-2.1zM26.0 37.8h2.1v8.3h-2.1zM29.5 39.3h2.1v5.3h-2.1zM33.0 39.8h2.1v4.5h-2.1zM36.5 39.8h2.1v4.5h-2.1zM40.0 39.8h2.1v4.5h-2.1zM43.5 39.8h2.1v4.5h-2.1zM47.0 39.8h2.1v4.5h-2.1zM50.5 39.8h2.1v4.5h-2.1zM54.0 16.7h2.1v50.7h-2.1zM57.5 30.9h2.1v22.1h-2.1zM61.0 32.6h2.1v18.8h-2.1zM64.5 34.9h2.1v14.1h-2.1zM68.0 38.4h2.1v7.2h-2.1zM71.5 38.6h2.1v6.7h-2.1zM75.0 39.8h2.1v4.5h-2.1zM78.5 39.8h2.1v4.5h-2.1zM82.0 39.8h2.1v4.5h-2.1zM85.5 39.8h2.1v4.5h-2.1zM89.0 39.8h2.1v4.5h-2.1zM92.5 39.8h2.1v4.5h-2.1zM96.0 22.8h2.1v38.5h-2.1zM99.5 27.9h2.1v28.3h-2.1zM103.0 34.6h2.1v14.8h-2.1zM106.5 36.5h2.1v10.9h-2.1zM110.0 38.0h2.1v8.1h-2.1zM113.5 39.3h2.1v5.5h-2.1zM117.0 39.8h2.1v4.5h-2.1zM120.5 39.8h2.1v4.5h-2.1zM124.0 39.8h2.1v4.5h-2.1zM127.5 39.8h2.1v4.5h-2.1zM131.0 39.8h2.1v4.5h-2.1zM134.5 39.8h2.1v4.5h-2.1zM138.0 15.8h2.1v52.4h-2.1zM141.5 26.9h2.1v30.3h-2.1zM145.0 31.6h2.1v20.7h-2.1zM148.5 36.6h2.1v10.7h-2.1zM152.0 36.8h2.1v10.4h-2.1zM155.5 38.8h2.1v6.5h-2.1zM159.0 39.8h2.1v4.5h-2.1zM162.5 39.8h2.1v4.5h-2.1zM166.0 39.8h2.1v4.5h-2.1zM169.5 39.8h2.1v4.5h-2.1zM173.0 39.8h2.1v4.5h-2.1zM176.5 39.8h2.1v4.5h-2.1zM180.0 15.9h2.1v52.2h-2.1zM183.5 26.0h2.1v31.9h-2.1zM187.0 33.3h2.1v17.4h-2.1zM190.5 35.4h2.1v13.3h-2.1zM194.0 37.0h2.1v9.9h-2.1zM197.5 38.8h2.1v6.4h-2.1zM201.0 39.8h2.1v4.5h-2.1zM204.5 39.8h2.1v4.5h-2.1zM208.0 39.8h2.1v4.5h-2.1zM211.5 39.8h2.1v4.5h-2.1zM215.0 39.8h2.1v4.5h-2.1zM218.5 39.8h2.1v4.5h-2.1zM222.0 23.3h2.1v37.5h-2.1zM225.5 26.9h2.1v30.2h-2.1zM229.0 31.3h2.1v21.3h-2.1zM232.5 35.1h2.1v13.8h-2.1zM236.0 38.1h2.1v7.8h-2.1zM239.5 39.3h2.1v5.3h-2.1zM243.0 39.8h2.1v4.5h-2.1zM246.5 39.8h2.1v4.5h-2.1zM250.0 39.8h2.1v4.5h-2.1zM253.5 39.8h2.1v4.5h-2.1zM257.0 39.8h2.1v4.5h-2.1zM260.5 39.8h2.1v4.5h-2.1zM264.0 24.7h2.1v34.6h-2.1zM267.5 25.8h2.1v32.4h-2.1zM271.0 30.0h2.1v24.0h-2.1zM274.5 35.4h2.1v13.3h-2.1zM278.0 38.0h2.1v7.9h-2.1zM281.5 39.7h2.1v4.6h-2.1zM285.0 39.8h2.1v4.5h-2.1zM288.5 39.8h2.1v4.5h-2.1zM292.0 39.8h2.1v4.5h-2.1zM295.5 39.8h2.1v4.5h-2.1zM299.0 39.8h2.1v4.5h-2.1zM302.5 39.8h2.1v4.5h-2.1zM306.0 19.4h2.1v45.1h-2.1zM309.5 24.0h2.1v36.1h-2.1zM313.0 32.0h2.1v20.1h-2.1zM316.5 35.8h2.1v12.4h-2.1zM320.0 38.3h2.1v7.4h-2.1zM323.5 39.2h2.1v5.6h-2.1zM327.0 39.8h2.1v4.5h-2.1zM330.5 39.8h2.1v4.5h-2.1zM334.0 39.8h2.1v4.5h-2.1zM337.5 39.8h2.1v4.5h-2.1zM341.0 39.8h2.1v4.5h-2.1zM344.5 39.8h2.1v4.5h-2.1z" fill="#19c3c9"/><line x1="12" x2="12" y1="8" y2="76" stroke="#ffffff80"/><text x="16" y="18">1</text><line x1="54" x2="54" y1="8" y2="76" stroke="#ffffff80"/><text x="58" y="18">2</text><line x1="96" x2="96" y1="8" y2="76" stroke="#ffffff80"/><text x="100" y="18">3</text><line x1="138" x2="138" y1="8" y2="76" stroke="#ffffff80"/><text x="142" y="18">4</text><line x1="180" x2="180" y1="8" y2="76" stroke="#ffffff80"/><text x="184" y="18">5</text><line x1="222" x2="222" y1="8" y2="76" stroke="#ffffff80"/><text x="226" y="18">6</text><line x1="264" x2="264" y1="8" y2="76" stroke="#ffffff80"/><text x="268" y="18">7</text><line x1="306" x2="306" y1="8" y2="76" stroke="#ffffff80"/><text x="310" y="18">8</text><line x1="0" x2="360" y1="86" y2="86" stroke="#2b303c"/><line x1="12" x2="12" y1="92" y2="172" stroke="#ffffff1c"/><line x1="33" x2="33" y1="92" y2="172" stroke="#ffffff0a"/><line x1="54" x2="54" y1="92" y2="172" stroke="#ffffff0a"/><line x1="75" x2="75" y1="92" y2="172" stroke="#ffffff0a"/><line x1="96" x2="96" y1="92" y2="172" stroke="#ffffff1c"/><line x1="117" x2="117" y1="92" y2="172" stroke="#ffffff0a"/><line x1="138" x2="138" y1="92" y2="172" stroke="#ffffff0a"/><line x1="159" x2="159" y1="92" y2="172" stroke="#ffffff0a"/><line x1="180" x2="180" y1="92" y2="172" stroke="#ffffff1c"/><line x1="201" x2="201" y1="92" y2="172" stroke="#ffffff0a"/><line x1="222" x2="222" y1="92" y2="172" stroke="#ffffff0a"/><line x1="243" x2="243" y1="92" y2="172" stroke="#ffffff0a"/><line x1="264" x2="264" y1="92" y2="172" stroke="#ffffff1c"/><line x1="285" x2="285" y1="92" y2="172" stroke="#ffffff0a"/><line x1="306" x2="306" y1="92" y2="172" stroke="#ffffff0a"/><line x1="327" x2="327" y1="92" y2="172" stroke="#ffffff0a"/><line x1="348" x2="348" y1="92" y2="172" stroke="#ffffff1c"/><g data-on="0"><rect x="12.5" y="162" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="54.5" y="152.5" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="96.5" y="143" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="138.5" y="133.5" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="180.5" y="124" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="222.5" y="114.5" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="264.5" y="105" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="306.5" y="95.5" width="41" height="8" rx="2" fill="#19c3c9"/></g><g data-on="1" style="display:none"><rect x="12.5" y="162" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="54.5" y="143" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="96.5" y="152.5" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="138.5" y="143" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="180.5" y="124" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="222.5" y="105" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="264.5" y="114.5" width="41" height="8" rx="2" fill="#19c3c9"/><rect x="306.5" y="95.5" width="41" height="8" rx="2" fill="#19c3c9"/></g></svg>
+        <p class="vh" aria-live="polite">The break's slices play in the order they were recorded.</p>
+        <p>Slice a sample at its hits, by beats or by hand. Write the loop into a pattern, then move the notes.</p>
+      </div>
+      <div class="win show">
+        <div class="win-bar"><h3>Warp to the tempo</h3><span class="pick right" role="group" aria-label="Song tempo in BPM"><button type="button" data-v="0" aria-pressed="false" data-alt="At 90 BPM the loop without warp ends early. With warp it fills its two bars.">90</button><button type="button" data-v="1" aria-pressed="false" data-alt="At 100 BPM, the tempo of the recording, both loops are two bars long.">100</button><button type="button" data-v="2" aria-pressed="true" data-alt="At 130 BPM the loop without warp is cut off. With warp it fits its two bars.">130</button></span></div>
+        <svg viewBox="0 0 360 180" aria-hidden="true"><line x1="12" x2="12" y1="18" y2="172" stroke="#ffffff30"/><text x="16" y="14">1</text><line x1="108" x2="108" y1="18" y2="172" stroke="#ffffff30"/><text x="112" y="14">2</text><line x1="204" x2="204" y1="18" y2="172" stroke="#ffffff30"/><text x="208" y="14">3</text><line x1="299.5" x2="299.5" y1="18" y2="172" stroke="#ffffff30"/><g data-on="0" style="display:none"><rect x="12" y="24" width="192" height="68" rx="2" fill="#3d9bff30" stroke="#3d9bff"/><svg x="12" y="42" width="172.8" height="46" viewBox="0 0 172.8 46"><path d="M0.0 3.4h1.6v39.3h-1.6zM2.7 10.1h1.6v25.7h-1.6zM5.4 17.6h1.6v10.8h-1.6zM8.1 19.4h1.6v7.2h-1.6zM10.8 19.5h1.6v7.0h-1.6zM13.5 20.8h1.6v4.4h-1.6zM16.2 21.4h1.6v3.2h-1.6zM18.9 21.4h1.6v3.2h-1.6zM21.6 6.2h1.6v33.7h-1.6zM24.3 11.9h1.6v22.1h-1.6zM27.0 15.8h1.6v14.4h-1.6zM29.7 19.2h1.6v7.5h-1.6zM32.4 20.1h1.6v5.8h-1.6zM35.1 21.1h1.6v3.7h-1.6zM37.8 21.4h1.6v3.2h-1.6zM40.5 21.4h1.6v3.2h-1.6zM43.2 3.4h1.6v39.2h-1.6zM45.9 12.3h1.6v21.5h-1.6zM48.6 16.3h1.6v13.4h-1.6zM51.3 19.0h1.6v8.0h-1.6zM54.0 20.7h1.6v4.6h-1.6zM56.7 21.4h1.6v3.2h-1.6zM59.4 21.4h1.6v3.2h-1.6zM62.1 21.4h1.6v3.2h-1.6zM64.8 8.0h1.6v30.1h-1.6zM67.5 10.4h1.6v25.1h-1.6zM70.2 16.0h1.6v14.0h-1.6zM72.9 18.3h1.6v9.4h-1.6zM75.6 20.4h1.6v5.2h-1.6zM78.3 21.4h1.6v3.2h-1.6zM81.0 21.4h1.6v3.2h-1.6zM83.7 21.4h1.6v3.2h-1.6zM86.4 6.9h1.6v32.2h-1.6zM89.1 9.9h1.6v26.3h-1.6zM91.8 15.5h1.6v15.0h-1.6zM94.5 19.2h1.6v7.6h-1.6zM97.2 19.4h1.6v7.1h-1.6zM99.9 20.7h1.6v4.5h-1.6zM102.6 21.4h1.6v3.2h-1.6zM105.3 21.4h1.6v3.2h-1.6zM108.0 4.9h1.6v36.2h-1.6zM110.7 11.0h1.6v24.1h-1.6zM113.4 16.6h1.6v12.8h-1.6zM116.1 17.4h1.6v11.3h-1.6zM118.8 19.3h1.6v7.3h-1.6zM121.5 21.4h1.6v3.3h-1.6zM124.2 21.4h1.6v3.2h-1.6zM126.9 21.4h1.6v3.2h-1.6zM129.6 7.3h1.6v31.4h-1.6zM132.3 12.3h1.6v21.3h-1.6zM135.0 16.1h1.6v13.7h-1.6zM137.7 17.5h1.6v11.0h-1.6zM140.4 20.0h1.6v6.0h-1.6zM143.1 20.7h1.6v4.6h-1.6zM145.8 21.4h1.6v3.2h-1.6zM148.5 21.4h1.6v3.2h-1.6zM151.2 3.8h1.6v38.4h-1.6zM153.9 12.7h1.6v20.6h-1.6zM156.6 15.9h1.6v14.3h-1.6zM159.3 17.5h1.6v11.0h-1.6zM162.0 19.7h1.6v6.6h-1.6zM164.7 21.1h1.6v3.9h-1.6zM167.4 21.4h1.6v3.2h-1.6zM170.1 21.4h1.6v3.2h-1.6z" fill="#7cc4ff"/></svg><text x="18" y="37" class="on">Warp off: ends early</text><rect x="12" y="102" width="192" height="68" rx="2" fill="#3d9bff30" stroke="#3d9bff"/><svg x="12" y="120" width="192" height="46" viewBox="0 0 192 46"><path d="M0.0 3.4h1.8v39.3h-1.8zM3.0 10.1h1.8v25.7h-1.8zM6.0 17.6h1.8v10.8h-1.8zM9.0 19.4h1.8v7.2h-1.8zM12.0 19.5h1.8v7.0h-1.8zM15.0 20.8h1.8v4.4h-1.8zM18.0 21.4h1.8v3.2h-1.8zM21.0 21.4h1.8v3.2h-1.8zM24.0 6.2h1.8v33.7h-1.8zM27.0 11.9h1.8v22.1h-1.8zM30.0 15.8h1.8v14.4h-1.8zM33.0 19.2h1.8v7.5h-1.8zM36.0 20.1h1.8v5.8h-1.8zM39.0 21.1h1.8v3.7h-1.8zM42.0 21.4h1.8v3.2h-1.8zM45.0 21.4h1.8v3.2h-1.8zM48.0 3.4h1.8v39.2h-1.8zM51.0 12.3h1.8v21.5h-1.8zM54.0 16.3h1.8v13.4h-1.8zM57.0 19.0h1.8v8.0h-1.8zM60.0 20.7h1.8v4.6h-1.8zM63.0 21.4h1.8v3.2h-1.8zM66.0 21.4h1.8v3.2h-1.8zM69.0 21.4h1.8v3.2h-1.8zM72.0 8.0h1.8v30.1h-1.8zM75.0 10.4h1.8v25.1h-1.8zM78.0 16.0h1.8v14.0h-1.8zM81.0 18.3h1.8v9.4h-1.8zM84.0 20.4h1.8v5.2h-1.8zM87.0 21.4h1.8v3.2h-1.8zM90.0 21.4h1.8v3.2h-1.8zM93.0 21.4h1.8v3.2h-1.8zM96.0 6.9h1.8v32.2h-1.8zM99.0 9.9h1.8v26.3h-1.8zM102.0 15.5h1.8v15.0h-1.8zM105.0 19.2h1.8v7.6h-1.8zM108.0 19.4h1.8v7.1h-1.8zM111.0 20.7h1.8v4.5h-1.8zM114.0 21.4h1.8v3.2h-1.8zM117.0 21.4h1.8v3.2h-1.8zM120.0 4.9h1.8v36.2h-1.8zM123.0 11.0h1.8v24.1h-1.8zM126.0 16.6h1.8v12.8h-1.8zM129.0 17.4h1.8v11.3h-1.8zM132.0 19.3h1.8v7.3h-1.8zM135.0 21.4h1.8v3.3h-1.8zM138.0 21.4h1.8v3.2h-1.8zM141.0 21.4h1.8v3.2h-1.8zM144.0 7.3h1.8v31.4h-1.8zM147.0 12.3h1.8v21.3h-1.8zM150.0 16.1h1.8v13.7h-1.8zM153.0 17.5h1.8v11.0h-1.8zM156.0 20.0h1.8v6.0h-1.8zM159.0 20.7h1.8v4.6h-1.8zM162.0 21.4h1.8v3.2h-1.8zM165.0 21.4h1.8v3.2h-1.8zM168.0 3.8h1.8v38.4h-1.8zM171.0 12.7h1.8v20.6h-1.8zM174.0 15.9h1.8v14.3h-1.8zM177.0 17.5h1.8v11.0h-1.8zM180.0 19.7h1.8v6.6h-1.8zM183.0 21.1h1.8v3.9h-1.8zM186.0 21.4h1.8v3.2h-1.8zM189.0 21.4h1.8v3.2h-1.8z" fill="#7cc4ff"/></svg><text x="18" y="115" class="on">Warp on</text></g><g data-on="1" style="display:none"><rect x="12" y="24" width="192" height="68" rx="2" fill="#3d9bff30" stroke="#3d9bff"/><svg x="12" y="42" width="192" height="46" viewBox="0 0 192 46"><path d="M0.0 3.4h1.8v39.3h-1.8zM3.0 10.1h1.8v25.7h-1.8zM6.0 17.6h1.8v10.8h-1.8zM9.0 19.4h1.8v7.2h-1.8zM12.0 19.5h1.8v7.0h-1.8zM15.0 20.8h1.8v4.4h-1.8zM18.0 21.4h1.8v3.2h-1.8zM21.0 21.4h1.8v3.2h-1.8zM24.0 6.2h1.8v33.7h-1.8zM27.0 11.9h1.8v22.1h-1.8zM30.0 15.8h1.8v14.4h-1.8zM33.0 19.2h1.8v7.5h-1.8zM36.0 20.1h1.8v5.8h-1.8zM39.0 21.1h1.8v3.7h-1.8zM42.0 21.4h1.8v3.2h-1.8zM45.0 21.4h1.8v3.2h-1.8zM48.0 3.4h1.8v39.2h-1.8zM51.0 12.3h1.8v21.5h-1.8zM54.0 16.3h1.8v13.4h-1.8zM57.0 19.0h1.8v8.0h-1.8zM60.0 20.7h1.8v4.6h-1.8zM63.0 21.4h1.8v3.2h-1.8zM66.0 21.4h1.8v3.2h-1.8zM69.0 21.4h1.8v3.2h-1.8zM72.0 8.0h1.8v30.1h-1.8zM75.0 10.4h1.8v25.1h-1.8zM78.0 16.0h1.8v14.0h-1.8zM81.0 18.3h1.8v9.4h-1.8zM84.0 20.4h1.8v5.2h-1.8zM87.0 21.4h1.8v3.2h-1.8zM90.0 21.4h1.8v3.2h-1.8zM93.0 21.4h1.8v3.2h-1.8zM96.0 6.9h1.8v32.2h-1.8zM99.0 9.9h1.8v26.3h-1.8zM102.0 15.5h1.8v15.0h-1.8zM105.0 19.2h1.8v7.6h-1.8zM108.0 19.4h1.8v7.1h-1.8zM111.0 20.7h1.8v4.5h-1.8zM114.0 21.4h1.8v3.2h-1.8zM117.0 21.4h1.8v3.2h-1.8zM120.0 4.9h1.8v36.2h-1.8zM123.0 11.0h1.8v24.1h-1.8zM126.0 16.6h1.8v12.8h-1.8zM129.0 17.4h1.8v11.3h-1.8zM132.0 19.3h1.8v7.3h-1.8zM135.0 21.4h1.8v3.3h-1.8zM138.0 21.4h1.8v3.2h-1.8zM141.0 21.4h1.8v3.2h-1.8zM144.0 7.3h1.8v31.4h-1.8zM147.0 12.3h1.8v21.3h-1.8zM150.0 16.1h1.8v13.7h-1.8zM153.0 17.5h1.8v11.0h-1.8zM156.0 20.0h1.8v6.0h-1.8zM159.0 20.7h1.8v4.6h-1.8zM162.0 21.4h1.8v3.2h-1.8zM165.0 21.4h1.8v3.2h-1.8zM168.0 3.8h1.8v38.4h-1.8zM171.0 12.7h1.8v20.6h-1.8zM174.0 15.9h1.8v14.3h-1.8zM177.0 17.5h1.8v11.0h-1.8zM180.0 19.7h1.8v6.6h-1.8zM183.0 21.1h1.8v3.9h-1.8zM186.0 21.4h1.8v3.2h-1.8zM189.0 21.4h1.8v3.2h-1.8z" fill="#7cc4ff"/></svg><text x="18" y="37" class="on">Warp off</text><rect x="12" y="102" width="192" height="68" rx="2" fill="#3d9bff30" stroke="#3d9bff"/><svg x="12" y="120" width="192" height="46" viewBox="0 0 192 46"><path d="M0.0 3.4h1.8v39.3h-1.8zM3.0 10.1h1.8v25.7h-1.8zM6.0 17.6h1.8v10.8h-1.8zM9.0 19.4h1.8v7.2h-1.8zM12.0 19.5h1.8v7.0h-1.8zM15.0 20.8h1.8v4.4h-1.8zM18.0 21.4h1.8v3.2h-1.8zM21.0 21.4h1.8v3.2h-1.8zM24.0 6.2h1.8v33.7h-1.8zM27.0 11.9h1.8v22.1h-1.8zM30.0 15.8h1.8v14.4h-1.8zM33.0 19.2h1.8v7.5h-1.8zM36.0 20.1h1.8v5.8h-1.8zM39.0 21.1h1.8v3.7h-1.8zM42.0 21.4h1.8v3.2h-1.8zM45.0 21.4h1.8v3.2h-1.8zM48.0 3.4h1.8v39.2h-1.8zM51.0 12.3h1.8v21.5h-1.8zM54.0 16.3h1.8v13.4h-1.8zM57.0 19.0h1.8v8.0h-1.8zM60.0 20.7h1.8v4.6h-1.8zM63.0 21.4h1.8v3.2h-1.8zM66.0 21.4h1.8v3.2h-1.8zM69.0 21.4h1.8v3.2h-1.8zM72.0 8.0h1.8v30.1h-1.8zM75.0 10.4h1.8v25.1h-1.8zM78.0 16.0h1.8v14.0h-1.8zM81.0 18.3h1.8v9.4h-1.8zM84.0 20.4h1.8v5.2h-1.8zM87.0 21.4h1.8v3.2h-1.8zM90.0 21.4h1.8v3.2h-1.8zM93.0 21.4h1.8v3.2h-1.8zM96.0 6.9h1.8v32.2h-1.8zM99.0 9.9h1.8v26.3h-1.8zM102.0 15.5h1.8v15.0h-1.8zM105.0 19.2h1.8v7.6h-1.8zM108.0 19.4h1.8v7.1h-1.8zM111.0 20.7h1.8v4.5h-1.8zM114.0 21.4h1.8v3.2h-1.8zM117.0 21.4h1.8v3.2h-1.8zM120.0 4.9h1.8v36.2h-1.8zM123.0 11.0h1.8v24.1h-1.8zM126.0 16.6h1.8v12.8h-1.8zM129.0 17.4h1.8v11.3h-1.8zM132.0 19.3h1.8v7.3h-1.8zM135.0 21.4h1.8v3.3h-1.8zM138.0 21.4h1.8v3.2h-1.8zM141.0 21.4h1.8v3.2h-1.8zM144.0 7.3h1.8v31.4h-1.8zM147.0 12.3h1.8v21.3h-1.8zM150.0 16.1h1.8v13.7h-1.8zM153.0 17.5h1.8v11.0h-1.8zM156.0 20.0h1.8v6.0h-1.8zM159.0 20.7h1.8v4.6h-1.8zM162.0 21.4h1.8v3.2h-1.8zM165.0 21.4h1.8v3.2h-1.8zM168.0 3.8h1.8v38.4h-1.8zM171.0 12.7h1.8v20.6h-1.8zM174.0 15.9h1.8v14.3h-1.8zM177.0 17.5h1.8v11.0h-1.8zM180.0 19.7h1.8v6.6h-1.8zM183.0 21.1h1.8v3.9h-1.8zM186.0 21.4h1.8v3.2h-1.8zM189.0 21.4h1.8v3.2h-1.8z" fill="#7cc4ff"/></svg><text x="18" y="115" class="on">Warp on</text></g><g data-on="2"><rect x="12" y="24" width="192" height="68" rx="2" fill="#3d9bff30" stroke="#3d9bff"/><svg x="12" y="42" width="192" height="46" viewBox="0 0 192 46"><path d="M0.0 3.4h2.3v39.3h-2.3zM3.9 10.1h2.3v25.7h-2.3zM7.8 17.6h2.3v10.8h-2.3zM11.7 19.4h2.3v7.2h-2.3zM15.6 19.5h2.3v7.0h-2.3zM19.5 20.8h2.3v4.4h-2.3zM23.4 21.4h2.3v3.2h-2.3zM27.3 21.4h2.3v3.2h-2.3zM31.2 6.2h2.3v33.7h-2.3zM35.1 11.9h2.3v22.1h-2.3zM39.0 15.8h2.3v14.4h-2.3zM42.9 19.2h2.3v7.5h-2.3zM46.8 20.1h2.3v5.8h-2.3zM50.7 21.1h2.3v3.7h-2.3zM54.6 21.4h2.3v3.2h-2.3zM58.5 21.4h2.3v3.2h-2.3zM62.4 3.4h2.3v39.2h-2.3zM66.3 12.3h2.3v21.5h-2.3zM70.2 16.3h2.3v13.4h-2.3zM74.1 19.0h2.3v8.0h-2.3zM78.0 20.7h2.3v4.6h-2.3zM81.9 21.4h2.3v3.2h-2.3zM85.8 21.4h2.3v3.2h-2.3zM89.7 21.4h2.3v3.2h-2.3zM93.6 8.0h2.3v30.1h-2.3zM97.5 10.4h2.3v25.1h-2.3zM101.4 16.0h2.3v14.0h-2.3zM105.3 18.3h2.3v9.4h-2.3zM109.2 20.4h2.3v5.2h-2.3zM113.1 21.4h2.3v3.2h-2.3zM117.0 21.4h2.3v3.2h-2.3zM120.9 21.4h2.3v3.2h-2.3zM124.8 6.9h2.3v32.2h-2.3zM128.7 9.9h2.3v26.3h-2.3zM132.6 15.5h2.3v15.0h-2.3zM136.5 19.2h2.3v7.6h-2.3zM140.4 19.4h2.3v7.1h-2.3zM144.3 20.7h2.3v4.5h-2.3zM148.2 21.4h2.3v3.2h-2.3zM152.1 21.4h2.3v3.2h-2.3zM156.0 4.9h2.3v36.2h-2.3zM159.9 11.0h2.3v24.1h-2.3zM163.8 16.6h2.3v12.8h-2.3zM167.7 17.4h2.3v11.3h-2.3zM171.6 19.3h2.3v7.3h-2.3zM175.5 21.4h2.3v3.3h-2.3zM179.4 21.4h2.3v3.2h-2.3zM183.3 21.4h2.3v3.2h-2.3zM187.2 7.3h2.3v31.4h-2.3zM191.1 12.3h2.3v21.3h-2.3zM195.0 16.1h2.3v13.7h-2.3zM198.9 17.5h2.3v11.0h-2.3zM202.8 20.0h2.3v6.0h-2.3zM206.7 20.7h2.3v4.6h-2.3zM210.6 21.4h2.3v3.2h-2.3zM214.5 21.4h2.3v3.2h-2.3zM218.4 3.8h2.3v38.4h-2.3zM222.3 12.7h2.3v20.6h-2.3zM226.2 15.9h2.3v14.3h-2.3zM230.1 17.5h2.3v11.0h-2.3zM234.0 19.7h2.3v6.6h-2.3zM237.9 21.1h2.3v3.9h-2.3zM241.8 21.4h2.3v3.2h-2.3zM245.7 21.4h2.3v3.2h-2.3z" fill="#7cc4ff"/></svg><g opacity=".3"><svg x="204" y="42" width="57.6" height="46" viewBox="192 0 57.6 46"><path d="M0.0 3.4h2.3v39.3h-2.3zM3.9 10.1h2.3v25.7h-2.3zM7.8 17.6h2.3v10.8h-2.3zM11.7 19.4h2.3v7.2h-2.3zM15.6 19.5h2.3v7.0h-2.3zM19.5 20.8h2.3v4.4h-2.3zM23.4 21.4h2.3v3.2h-2.3zM27.3 21.4h2.3v3.2h-2.3zM31.2 6.2h2.3v33.7h-2.3zM35.1 11.9h2.3v22.1h-2.3zM39.0 15.8h2.3v14.4h-2.3zM42.9 19.2h2.3v7.5h-2.3zM46.8 20.1h2.3v5.8h-2.3zM50.7 21.1h2.3v3.7h-2.3zM54.6 21.4h2.3v3.2h-2.3zM58.5 21.4h2.3v3.2h-2.3zM62.4 3.4h2.3v39.2h-2.3zM66.3 12.3h2.3v21.5h-2.3zM70.2 16.3h2.3v13.4h-2.3zM74.1 19.0h2.3v8.0h-2.3zM78.0 20.7h2.3v4.6h-2.3zM81.9 21.4h2.3v3.2h-2.3zM85.8 21.4h2.3v3.2h-2.3zM89.7 21.4h2.3v3.2h-2.3zM93.6 8.0h2.3v30.1h-2.3zM97.5 10.4h2.3v25.1h-2.3zM101.4 16.0h2.3v14.0h-2.3zM105.3 18.3h2.3v9.4h-2.3zM109.2 20.4h2.3v5.2h-2.3zM113.1 21.4h2.3v3.2h-2.3zM117.0 21.4h2.3v3.2h-2.3zM120.9 21.4h2.3v3.2h-2.3zM124.8 6.9h2.3v32.2h-2.3zM128.7 9.9h2.3v26.3h-2.3zM132.6 15.5h2.3v15.0h-2.3zM136.5 19.2h2.3v7.6h-2.3zM140.4 19.4h2.3v7.1h-2.3zM144.3 20.7h2.3v4.5h-2.3zM148.2 21.4h2.3v3.2h-2.3zM152.1 21.4h2.3v3.2h-2.3zM156.0 4.9h2.3v36.2h-2.3zM159.9 11.0h2.3v24.1h-2.3zM163.8 16.6h2.3v12.8h-2.3zM167.7 17.4h2.3v11.3h-2.3zM171.6 19.3h2.3v7.3h-2.3zM175.5 21.4h2.3v3.3h-2.3zM179.4 21.4h2.3v3.2h-2.3zM183.3 21.4h2.3v3.2h-2.3zM187.2 7.3h2.3v31.4h-2.3zM191.1 12.3h2.3v21.3h-2.3zM195.0 16.1h2.3v13.7h-2.3zM198.9 17.5h2.3v11.0h-2.3zM202.8 20.0h2.3v6.0h-2.3zM206.7 20.7h2.3v4.6h-2.3zM210.6 21.4h2.3v3.2h-2.3zM214.5 21.4h2.3v3.2h-2.3zM218.4 3.8h2.3v38.4h-2.3zM222.3 12.7h2.3v20.6h-2.3zM226.2 15.9h2.3v14.3h-2.3zM230.1 17.5h2.3v11.0h-2.3zM234.0 19.7h2.3v6.6h-2.3zM237.9 21.1h2.3v3.9h-2.3zM241.8 21.4h2.3v3.2h-2.3zM245.7 21.4h2.3v3.2h-2.3z" fill="#7cc4ff"/></svg></g><text x="18" y="37" class="on">Warp off: cut off</text><rect x="12" y="102" width="192" height="68" rx="2" fill="#3d9bff30" stroke="#3d9bff"/><svg x="12" y="120" width="192" height="46" viewBox="0 0 192 46"><path d="M0.0 3.4h1.8v39.3h-1.8zM3.0 10.1h1.8v25.7h-1.8zM6.0 17.6h1.8v10.8h-1.8zM9.0 19.4h1.8v7.2h-1.8zM12.0 19.5h1.8v7.0h-1.8zM15.0 20.8h1.8v4.4h-1.8zM18.0 21.4h1.8v3.2h-1.8zM21.0 21.4h1.8v3.2h-1.8zM24.0 6.2h1.8v33.7h-1.8zM27.0 11.9h1.8v22.1h-1.8zM30.0 15.8h1.8v14.4h-1.8zM33.0 19.2h1.8v7.5h-1.8zM36.0 20.1h1.8v5.8h-1.8zM39.0 21.1h1.8v3.7h-1.8zM42.0 21.4h1.8v3.2h-1.8zM45.0 21.4h1.8v3.2h-1.8zM48.0 3.4h1.8v39.2h-1.8zM51.0 12.3h1.8v21.5h-1.8zM54.0 16.3h1.8v13.4h-1.8zM57.0 19.0h1.8v8.0h-1.8zM60.0 20.7h1.8v4.6h-1.8zM63.0 21.4h1.8v3.2h-1.8zM66.0 21.4h1.8v3.2h-1.8zM69.0 21.4h1.8v3.2h-1.8zM72.0 8.0h1.8v30.1h-1.8zM75.0 10.4h1.8v25.1h-1.8zM78.0 16.0h1.8v14.0h-1.8zM81.0 18.3h1.8v9.4h-1.8zM84.0 20.4h1.8v5.2h-1.8zM87.0 21.4h1.8v3.2h-1.8zM90.0 21.4h1.8v3.2h-1.8zM93.0 21.4h1.8v3.2h-1.8zM96.0 6.9h1.8v32.2h-1.8zM99.0 9.9h1.8v26.3h-1.8zM102.0 15.5h1.8v15.0h-1.8zM105.0 19.2h1.8v7.6h-1.8zM108.0 19.4h1.8v7.1h-1.8zM111.0 20.7h1.8v4.5h-1.8zM114.0 21.4h1.8v3.2h-1.8zM117.0 21.4h1.8v3.2h-1.8zM120.0 4.9h1.8v36.2h-1.8zM123.0 11.0h1.8v24.1h-1.8zM126.0 16.6h1.8v12.8h-1.8zM129.0 17.4h1.8v11.3h-1.8zM132.0 19.3h1.8v7.3h-1.8zM135.0 21.4h1.8v3.3h-1.8zM138.0 21.4h1.8v3.2h-1.8zM141.0 21.4h1.8v3.2h-1.8zM144.0 7.3h1.8v31.4h-1.8zM147.0 12.3h1.8v21.3h-1.8zM150.0 16.1h1.8v13.7h-1.8zM153.0 17.5h1.8v11.0h-1.8zM156.0 20.0h1.8v6.0h-1.8zM159.0 20.7h1.8v4.6h-1.8zM162.0 21.4h1.8v3.2h-1.8zM165.0 21.4h1.8v3.2h-1.8zM168.0 3.8h1.8v38.4h-1.8zM171.0 12.7h1.8v20.6h-1.8zM174.0 15.9h1.8v14.3h-1.8zM177.0 17.5h1.8v11.0h-1.8zM180.0 19.7h1.8v6.6h-1.8zM183.0 21.1h1.8v3.9h-1.8zM186.0 21.4h1.8v3.2h-1.8zM189.0 21.4h1.8v3.2h-1.8z" fill="#7cc4ff"/></svg><text x="18" y="115" class="on">Warp on</text></g></svg>
+        <p class="vh" aria-live="polite">At 130 BPM the loop without warp is cut off. With warp it fits its two bars.</p>
+        <p>A two-bar loop recorded at 100 BPM. With warp it stays two bars long: Stretch keeps the pitch, Resample works like tape.</p>
+      </div>
+      <div class="win show">
+        <div class="win-bar"><h3>Draw the tempo</h3><span class="pick right" role="group" aria-label="Tempo change"><button type="button" data-v="0" aria-pressed="true" data-alt="The tempo stays at 90 BPM to bar 3, rises to 130 BPM by bar 6 and stays there.">Glide</button><button type="button" data-v="1" aria-pressed="false" data-alt="The tempo stays at 90 BPM to bar 5, then jumps to 130 BPM.">Jump</button></span></div>
+        <svg viewBox="0 0 360 180" aria-hidden="true"><line x1="12" x2="12" y1="18" y2="172" stroke="#ffffff1c"/><text x="16" y="14">1</text><line x1="54" x2="54" y1="18" y2="172" stroke="#ffffff1c"/><text x="58" y="14">2</text><line x1="96" x2="96" y1="18" y2="172" stroke="#ffffff1c"/><text x="100" y="14">3</text><line x1="138" x2="138" y1="18" y2="172" stroke="#ffffff1c"/><text x="142" y="14">4</text><line x1="180" x2="180" y1="18" y2="172" stroke="#ffffff1c"/><text x="184" y="14">5</text><line x1="222" x2="222" y1="18" y2="172" stroke="#ffffff1c"/><text x="226" y="14">6</text><line x1="264" x2="264" y1="18" y2="172" stroke="#ffffff1c"/><text x="268" y="14">7</text><line x1="306" x2="306" y1="18" y2="172" stroke="#ffffff1c"/><text x="310" y="14">8</text><line x1="348" x2="348" y1="18" y2="172" stroke="#ffffff1c"/><text x="16" y="134">90 BPM</text><text x="344" y="40" text-anchor="end">130 BPM</text><g data-on="0"><path d="M12 118H96L222 52H348V172H12Z" fill="#3d9bff1c"/><path d="M12 118H96L222 52H348" fill="none" stroke="#3d9bff" stroke-width="2.5"/><circle cx="12" cy="118" r="4.5" fill="#171a22" stroke="#e8eaf0" stroke-width="2"/><circle cx="96" cy="118" r="4.5" fill="#171a22" stroke="#e8eaf0" stroke-width="2"/><circle cx="222" cy="52" r="4.5" fill="#171a22" stroke="#e8eaf0" stroke-width="2"/><circle cx="348" cy="52" r="4.5" fill="#171a22" stroke="#e8eaf0" stroke-width="2"/></g><g data-on="1" style="display:none"><path d="M12 118H180V52H348V172H12Z" fill="#3d9bff1c"/><path d="M12 118H180V52H348" fill="none" stroke="#3d9bff" stroke-width="2.5"/><circle cx="12" cy="118" r="4.5" fill="#171a22" stroke="#e8eaf0" stroke-width="2"/><circle cx="180" cy="52" r="4.5" fill="#171a22" stroke="#e8eaf0" stroke-width="2"/><circle cx="348" cy="52" r="4.5" fill="#171a22" stroke="#e8eaf0" stroke-width="2"/></g></svg>
+        <p class="vh" aria-live="polite">The tempo stays at 90 BPM to bar 3, rises to 130 BPM by bar 6 and stays there.</p>
+        <p>Tempo changes live on an automation lane of the Master: a smooth glide or a jump.</p>
+      </div>
     </div>
     <div class="lists">
       <div><h3>Arrange</h3><ul>
         <li>Channel rack and step sequencer</li>
         <li>Piano roll</li>
         <li>Playlist with tracks, clips and section markers</li>
-        <li>Automation lanes</li>
-        <li>MIDI and computer keyboard, recording</li>
+        <li>Audio clips with fades, reverse and time stretch</li>
+        <li>Automation lanes, tempo changes, time signatures</li>
+        <li>MIDI, computer keyboard and microphone recording</li>
         <li>Swing and humanize</li>
       </ul></div>
       <div><h3>Mix</h3><ul>
@@ -661,6 +722,7 @@ button.share, .touch-note, .touch-only { display: none; }
         <li>EQ with dynamic and spectral bands, sidechain</li>
         <li>Compressor, limiter, saturation, width, ducking</li>
         <li>Reverb and delay</li>
+        <li>Chorus, flanger, phaser, gate and drive</li>
         <li>Web plugins in the WAM 2.0 format</li>
       </ul></div>
       <div><h3>Keep and share</h3><ul>
@@ -668,7 +730,7 @@ button.share, .touch-note, .touch-only { display: none; }
         <li>Project files to back up and reopen</li>
         <li>WAV and MP3</li>
         <li>Stems as ZIP</li>
-        <li>MIDI</li>
+        <li>MIDI import and export</li>
       </ul></div>
     </div>
   </section>
@@ -708,7 +770,7 @@ button.share, .touch-note, .touch-only { display: none; }
     <div class="privacy">
       <div><h3>Stays on your computer</h3><ul><li>Your projects, in this browser's storage</li><li>Your samples and exports</li><li>The audio: rendering and analysis run locally</li></ul></div>
       <div><h3>Goes to your AI provider</h3><ul><li>The project state the agent reads: notes, channels, settings</li><li>Render reports: numbers, not audio</li><li>Your messages to the agent</li></ul></div>
-      <div><h3>What the agent cannot do through Meloduo</h3><ul><li>Open other projects in your library or import files</li><li>Add web plugins: it only turns the knobs of the ones you added</li><li>Make a change you cannot undo while the tab is open</li></ul></div>
+      <div><h3>What the agent cannot do through Meloduo</h3><ul><li>Open other projects in your library, record, or import your audio files</li><li>Add web plugins: it only turns the knobs of the ones you added</li><li>Make a change you cannot undo while the tab is open</li></ul></div>
     </div>
     <p class="dim prose" style="margin-top:20px">GitHub hosts this site and, like any web host, sees your IP address. The site and the app load Google Tag Manager to count visits, with cookies turned off. A web plugin you add yourself loads its code from the site you got it from.</p>
     <p class="dim prose">The feedback form sends the topic, your message, this page's address, your email if you give one, and for a bug your browser and system unless you untick the box. Web3Forms relays it to my mailbox and, like any web service, sees your IP address. I use your message to reply and to plan, and your email only to reply. I delete both when you ask.</p>
@@ -724,30 +786,36 @@ button.share, .touch-note, .touch-only { display: none; }
       <ol class="how">
         <li><h3>Add the bridge to your client</h3>
           <div class="clients" role="tablist" aria-label="MCP client">
-            <button role="tab" aria-selected="true" data-client="claude">Claude Code</button>
-            <button role="tab" aria-selected="false" data-client="cursor">Cursor</button>
-            <button role="tab" aria-selected="false" data-client="vscode">VS Code</button>
-            <button role="tab" aria-selected="false" data-client="codex">Codex</button>
-            <button role="tab" aria-selected="false" data-client="other">Other</button>
+            <button role="tab" aria-selected="true" data-client="claude" id="tab-claude" aria-controls="code-claude">Claude Code</button>
+            <button role="tab" aria-selected="false" data-client="cursor" id="tab-cursor" aria-controls="code-cursor">Cursor</button>
+            <button role="tab" aria-selected="false" data-client="vscode" id="tab-vscode" aria-controls="code-vscode">VS Code</button>
+            <button role="tab" aria-selected="false" data-client="codex" id="tab-codex" aria-controls="code-codex">Codex</button>
+            <button role="tab" aria-selected="false" data-client="other" id="tab-other" aria-controls="code-other">Other</button>
           </div>
-          <div class="code" data-client="claude"><div class="code-bar"><span>In a terminal</span><button class="copy" type="button">Copy</button></div><pre><code>claude mcp add meloduo -- npx -y @meloduo/mcp</code></pre></div>
-          <div class="code" data-client="cursor" hidden><div class="code-bar"><span>~/.cursor/mcp.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+          <div class="code" role="tabpanel" id="code-claude" aria-labelledby="tab-claude" data-client="claude"><div class="code-bar"><span>In a terminal</span><button class="copy" type="button">Copy</button></div><pre><code>claude mcp add meloduo -- npx -y @meloduo/mcp</code></pre></div>
+          <div class="code" role="tabpanel" id="code-cursor" aria-labelledby="tab-cursor" data-client="cursor" hidden><div class="code-bar"><span>~/.cursor/mcp.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
   "mcpServers": {
     "meloduo": { "command": "npx", "args": ["-y", "@meloduo/mcp"] }
   }
 }</code></pre></div>
-          <div class="code" data-client="vscode" hidden><div class="code-bar"><span>.vscode/mcp.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
+          <div class="code" role="tabpanel" id="code-vscode" aria-labelledby="tab-vscode" data-client="vscode" hidden><div class="code-bar"><span>.vscode/mcp.json</span><button class="copy" type="button">Copy</button></div><pre><code>{
   "servers": {
     "meloduo": { "type": "stdio", "command": "npx", "args": ["-y", "@meloduo/mcp"] }
   }
 }</code></pre></div>
-          <div class="code" data-client="codex" hidden><div class="code-bar"><span>~/.codex/config.toml</span><button class="copy" type="button">Copy</button></div><pre><code>[mcp_servers.meloduo]
+          <div class="code" role="tabpanel" id="code-codex" aria-labelledby="tab-codex" data-client="codex" hidden><div class="code-bar"><span>~/.codex/config.toml</span><button class="copy" type="button">Copy</button></div><pre><code>[mcp_servers.meloduo]
 command = "npx"
 args = ["-y", "@meloduo/mcp"]</code></pre></div>
-          <div class="code" data-client="other" hidden><div class="code-bar"><span>Any client: a stdio server</span><button class="copy" type="button">Copy</button></div><pre><code>{ "command": "npx", "args": ["-y", "@meloduo/mcp"] }</code></pre></div>
+          <div class="code" role="tabpanel" id="code-other" aria-labelledby="tab-other" data-client="other" hidden><div class="code-bar"><span>Any client: a stdio server</span><button class="copy" type="button">Copy</button></div><pre><code>{ "command": "npx", "args": ["-y", "@meloduo/mcp"] }</code></pre></div>
+          <p class="dim win-note">On native Windows, if the client cannot start the server, run it as <code>cmd /c npx -y @meloduo/mcp</code>.</p>
         </li>
-        <li><h3>Add the skills</h3><p class="dim">Four skills and more than 100 short producer guides: a track from an idea to a master in ten stages, sound design by trying variants, mixing and mastering. Copy the four <code>skills</code> folders into your client's skills folder; the skills load the guides through the bridge (<code>get_guide</code>), so no other files are needed. A client without skills can read <code>SKILL.md</code> as instructions.</p><p><a class="btn quiet small" data-link="skills" href="#">Get the skills on GitHub</a></p></li>
-        <li><h3>Open the app and ask</h3><p class="dim"><a class="open-app" href="app/">Open Meloduo</a><span class="touch-only">Open Meloduo on your computer</span>, click once so the browser allows sound, and allow access to local devices if the browser asks. Then ask your agent for a track.</p></li>
+        <li><h3>Add the skills</h3><p class="dim">Four skills and more than 100 short producer guides: a track from an idea to a master in ten stages, sound design by trying variants, mixing and mastering. Copy the four <code>skills</code> folders into your client's skills folder; the skills load the guides through the bridge (<code>get_guide</code>), so no other files are needed. A client without skills can read <code>SKILL.md</code> as instructions.</p><p><a class="btn quiet small" data-link="skills" href="https://github.com/meloduo/meloduo-agent/tree/main/skills">Get the skills on GitHub</a></p></li>
+        <li><h3>Start a new session, connect and ask</h3><ul class="dim acts">
+          <li>Start a new chat or session in your client. The first start downloads the bridge and can take a minute.</li>
+          <li><a class="open-app" href="app/">Open Meloduo</a><span class="touch-only">Open Meloduo on your computer</span> and click <b>Connect agent</b> in the agent panel on the right. Allow access to local devices if the browser asks.</li>
+          <li>Click once anywhere in the tab, so the browser allows sound.</li>
+          <li>Ask your agent: “What is in my project?”</li>
+        </ul></li>
       </ol>
     </div>
   </section>
@@ -764,27 +832,23 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
 
   <section class="wrap" id="roadmap">
     <h2>Where it is going</h2>
-    <p class="prose dim">First an easy start and a smarter agent. Then a full studio. Right after it, several people can work in one project live: make music with friends or teach a class. Cloud sync and built-in models come after that. The studio runs in your browser. Your feedback decides the order.</p>
+    <p class="prose dim">First a smarter agent and deeper sound. Then a full studio. Right after it, several people can work in one project live: make music with friends or teach a class. Cloud sync and built-in models come after that. The studio runs in your browser. Your feedback decides the order.</p>
     <ol class="arr">
       <li class="here" style="--c: var(--green)"><p class="when">Now</p><span class="ph" aria-hidden="true"></span><h3 class="clip">Working today</h3><ul>
         <li>The studio above, free</li>
-        <li>Your own agent through the bridge, with producer skills</li>
-        <li>Export to WAV, MP3, stems and MIDI</li>
-        <li>Chorus, flanger, phaser, gate and drive; a guitar amp with models, cabinets and genre rigs</li>
+        <li>Your own agent through the bridge, with a library of producer skills</li>
+        <li>Demo tracks and first-run hints</li>
       </ul></li>
-      <li style="--c: var(--you)"><p class="when">Next</p><h3 class="clip">Easy start, smarter agent</h3><ul>
-        <li>A demo project, a demo video and first-run hints</li>
-        <li>A library of focused producer skills: stages, sounds and genres. The agent picks the right one</li>
-        <li>Skills come through the bridge, with nothing to clone</li>
+      <li style="--c: var(--you)"><p class="when">Next</p><h3 class="clip">Smarter agent, deeper sound</h3><ul>
+        <li>A demo video</li>
+        <li>Faster renders and fewer steps for the agent</li>
+        <li>Deeper synth modulation, an auto filter and a multiband compressor</li>
       </ul></li>
       <li style="--c: var(--violet)"><p class="when">Then</p><h3 class="clip">A full studio</h3><ul>
-        <li>Faster renders and fewer steps for the agent</li>
-        <li>New effects: tape, bitcrusher, auto filter and more; a deeper delay and reverb</li>
-        <li>Audio clips you can cut, fade and stretch to the tempo</li>
-        <li>Tempo, time signature and key changes inside a song</li>
-        <li>Count-in, recording in song mode, MIDI file import</li>
-        <li>Record from a microphone</li>
+        <li>Lo-fi color, a deeper delay and reverb</li>
+        <li>Sampled instruments, starting with piano and electric piano</li>
         <li>Full automation, track freeze, export with dither and FLAC</li>
+        <li>Time signature changes inside a song</li>
       </ul></li>
       <li style="--c: var(--agent)"><p class="when">Right after</p><h3 class="clip">Together</h3><ul>
         <li>Several people edit one project live and see each other's changes</li>
@@ -811,9 +875,9 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
         <h2>Tell me what to build</h2>
         <p class="dim">Meloduo is my personal project. I read every message, and they change the order of the roadmap.</p>
         <p class="dim">No account needed. Leave your email if you want a reply.</p>
-        <p class="dim small">Have two minutes? <a data-link="survey" href="#">Take the survey</a>.</p>
-        <p class="dim small">Want news about new instruments and releases? <a data-link="updates" href="#">Get updates</a>.</p>
-        <p class="dim small">Developers can also open an <a data-link="bug" href="#">issue on GitHub</a>.</p>
+        <p class="dim small" hidden>Have two minutes? <a data-link="survey">Take the survey</a>.</p>
+        <p class="dim small" hidden>Want news about new instruments and releases? <a data-link="updates">Get updates</a>.</p>
+        <p class="dim small">Developers can also open an <a data-link="bug" href="https://github.com/meloduo/meloduo-agent/issues/new">issue on GitHub</a>.</p>
       </div>
       <form class="fb" id="fb" novalidate>
         <div class="fb-bar">
@@ -863,21 +927,18 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
     <h2>Know before you start</h2>
     <ul class="limits">
       <li><b>A personal project.</b> Still in progress: expect rough edges, and tell me what breaks.</li>
-      <li><b>Desktop Chrome or Edge.</b> Other browsers are not tested yet. Phones and tablets are not supported yet.</li>
-      <li><b>Your projects live in this browser.</b> Clearing site data deletes them. Save a project file as a backup.</li>
+      <li><b>Desktop Chrome or Edge.</b> Firefox is in the automated tests; Safari may work but is not tested yet. Phones and tablets are not supported yet.</li>
+      <li><b>Your projects live in this browser.</b> There is no cloud copy, and clearing site data deletes them. Save a project file as a backup.</li>
       <li><b>No built-in chat.</b> Bring your own agent and its subscription.</li>
-      <li><b>No accounts, no cookies.</b> Meloduo has no server. Google Tag Manager counts visits to the site and the app, with cookies turned off. Your projects leave your browser only through the bridge you run, and feedback only when you send it.</li>
-      <li><b>No VST plugins yet.</b> Browsers cannot run them. Web plugins in the WAM 2.0 format work.</li>
+      <li><b>No accounts, no cookies.</b> Meloduo has no server. Google Tag Manager counts visits to the site and the app, with cookies turned off. Your projects leave your browser only through the bridge you run, or in a problem report if you attach the project file. Feedback goes out only when you send it.</li>
+      <li><b>No VST plugins yet.</b> Browsers cannot run them; VST support is planned through a desktop app. Web plugins in the WAM 2.0 format load in the mixer.</li>
     </ul>
     <div style="margin-top:44px">
       <details><summary>Is it free?</summary><p>Yes. You pay only for your own AI agent, if it is a paid one.</p></details>
       <details><summary>Does the agent make the whole song for me?</summary><p>It can take a track from an idea to a master, but it works step by step in your project. You can stop it, edit its work, or undo its latest turn.</p></details>
       <details><summary>Which agents work?</summary><p>Any client that speaks MCP. I test with Claude Code and Cline. The skills are plain SKILL.md folders, so other clients that read skills can use them too.</p></details>
       <details><summary>How is this different from MCP bridges for desktop DAWs?</summary><p>There is no DAW to buy or install: the studio runs in your browser. The agent edits the project open in your tab, so you see each change as it lands, with its reason, and one click undoes its whole turn. It cannot hear, so it renders the track and reads loudness, peaks and the spectrum before it decides.</p></details>
-      <details><summary>Where are my projects?</summary><p>In your browser's storage on this computer. There is no cloud copy, so save project files for anything you care about.</p></details>
-      <details><summary>Which browsers work?</summary><p>Desktop Chrome and Edge are tested. Firefox and Safari may work but are not tested yet. Phones and tablets are not supported yet.</p></details>
-      <details><summary>Does Meloduo send my music anywhere?</summary><p>No. Meloduo has no server. Only your own agent sees the project state and render numbers, and sends them to the AI provider you chose. Audio never leaves your computer.</p></details>
-      <details><summary>Will VST plugins work?</summary><p>Not in the browser. VST support is planned through a desktop app. Until then, web plugins in the WAM 2.0 format load in the mixer.</p></details>
+      <details><summary>Does Meloduo send my music anywhere?</summary><p>No. Meloduo has no server. Only your own agent sees the project state and render numbers, and sends them to the AI provider you chose. A problem report from the app includes your project file only if you attach it. Audio never leaves your computer.</p></details>
     </div>
   </section>
 
@@ -895,11 +956,11 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
 <footer>
   <div class="wrap">
     <div>
-      <p>Meloduo is a personal project, still in progress. Updated 27 November 2026.</p>
-      <p class="credits">Built with React (MIT), Web Audio Modules (MIT), lamejs for MP3 export (LGPL-3.0) and the Geist font (SIL OFL 1.1): <a href="licenses.txt">licenses</a>. Claude Code, Cursor, VS Code and Codex are trademarks of their owners; Meloduo is not affiliated with them.</p>
+      <p>Meloduo is a personal project, still in progress. Updated 28 November 2026.</p>
+      <p class="credits">Built with React (MIT), Web Audio Modules (MIT), lamejs for MP3 export (LGPL-3.0), Signalsmith Stretch (MIT) and the Geist font (SIL OFL 1.1): <a href="licenses.txt">licenses</a>. Claude Code, Cursor, VS Code, Codex and other product names here are trademarks of their owners; Meloduo is not affiliated with them.</p>
       <p class="credits">© 2026 Ilya Shumchenko</p>
     </div>
-    <div class="foot-links"><a href="https://github.com/meloduo/meloduo-agent">Bridge and skills on GitHub</a><a href="privacy.html">Privacy</a><a data-link="contact" href="#">Contact</a></div>
+    <div class="foot-links"><a href="https://github.com/meloduo/meloduo-agent">Bridge and skills on GitHub</a><a href="privacy.html">Privacy</a><a data-link="contact" href="mailto:meloduo.demo@gmail.com">Contact</a></div>
   </div>
 </footer>
 
@@ -918,7 +979,7 @@ const LINKS = {
 (() => {
   for (const a of document.querySelectorAll('[data-link]')) {
     const url = LINKS[a.dataset.link];
-    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.parentElement.hidden = false; }
     else (a.parentElement.tagName === 'P' ? a.parentElement : a).hidden = true;
   }
 
@@ -1173,7 +1234,7 @@ const LINKS = {
   const buildSynth = () => {
     const host = document.getElementById('synth'); host.textContent = ''; knobs = {};
     for (const [title, list] of T.knobs) {
-      const d = document.createElement('div'); d.innerHTML = `<h4>${title}</h4><div class="knobs"></div>`; host.append(d);
+      const d = document.createElement('div'); d.innerHTML = `<p class="synth-title">${title}</p><div class="knobs"></div>`; host.append(d);
       for (const [key, label, lo, hi, fmt, log, fixedV] of list) knobs[key] = { set: knob(d.querySelector('.knobs'), label, fmt, lo, hi, log), fixedV };
     }
     const dh = document.getElementById('k-delay'); dh.textContent = '';
@@ -1624,6 +1685,13 @@ const LINKS = {
   };
   document.getElementById('to-master').addEventListener('click', () => { show('master'); document.getElementById('roll').scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' }); });
 
+  // Feature windows: a button shows the drawing with the same number.
+  document.querySelectorAll('.show').forEach((card) => card.querySelectorAll('.pick button').forEach((b) => b.addEventListener('click', () => {
+    card.querySelectorAll('.pick button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    card.querySelectorAll('[data-on]').forEach((g) => (g.style.display = g.dataset.on === b.dataset.v ? '' : 'none'));
+    card.querySelector('.vh').textContent = b.dataset.alt;
+  })));
+
   // Copy buttons and client tabs.
   document.querySelectorAll('.code').forEach((box) => {
     const b = box.querySelector('.copy');
@@ -1653,6 +1721,27 @@ const LINKS = {
     clientTabs.forEach((x) => x.setAttribute('aria-selected', String(x === tab)));
     document.querySelectorAll('.code[data-client]').forEach((c) => (c.hidden = c.dataset.client !== tab.dataset.client));
   }));
+  // Comparison table: a swipe cue and an edge fade only while it scrolls.
+  const why = document.getElementById('why'), box = why.querySelector('.compare-scroll');
+  const cue = () => { why.classList.toggle('scrolls', box.scrollWidth > box.clientWidth + 1); box.classList.toggle('end', box.scrollLeft + box.clientWidth >= box.scrollWidth - 2); };
+  const ro = new ResizeObserver(cue); ro.observe(box); ro.observe(box.firstElementChild); box.addEventListener('scroll', cue, { passive: true });
+  // Section menu: close after a jump.
+  const jump = document.querySelector('details.jump');
+  jump.addEventListener('click', (e) => { if (e.target.closest('a')) jump.open = false; });
+  addEventListener('pointerdown', (e) => { if (!jump.contains(e.target)) jump.open = false; });
+  addEventListener('keydown', (e) => { if (e.key !== 'Escape' || !jump.open) return; if (jump.contains(document.activeElement)) jump.querySelector('summary').focus(); jump.open = false; });
+  // ARIA tabs keyboard pattern: arrows, Home and End move and select; only the selected tab is in the Tab order.
+  document.querySelectorAll('[role="tablist"]').forEach((list) => {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const sync = () => tabs.forEach((t) => (t.tabIndex = t.getAttribute('aria-selected') === 'true' ? 0 : -1));
+    sync(); new MutationObserver(sync).observe(list, { subtree: true, attributeFilter: ['aria-selected'] });
+    list.addEventListener('keydown', (e) => {
+      const i = tabs.indexOf(document.activeElement), n = tabs.length;
+      const j = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
+      if (i < 0 || j === undefined) return;
+      e.preventDefault(); tabs[j % n].focus(); tabs[j % n].click();
+    });
+  });
 })();
 </script>
 </body>
