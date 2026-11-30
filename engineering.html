@@ -6,6 +6,15 @@
 <title>How Meloduo happened | Ilya Shumchenko</title>
 <meta name="description" content="Why I made Meloduo, a music studio in the browser that an AI agent edits with you.">
 <link rel="canonical" href="https://meloduo.github.io/engineering.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meloduo.github.io/engineering.html">
+<meta property="og:title" content="How Meloduo happened | Ilya Shumchenko">
+<meta property="og:description" content="Why I made Meloduo, a music studio in the browser that an AI agent edits with you.">
+<meta property="og:image" content="https://meloduo.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Meloduo: a piano roll with notes written by an AI agent and the reason for each edit">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -51,7 +60,7 @@ dialog img { display: block; max-width: 96vw; max-height: 94vh; }
   <h2>How Meloduo happened</h2>
   <p>I wanted to make a track for a game, and I didn't want to download a desktop DAW and a pile of plugins for it. So I looked at browser DAWs. But I had no idea how to write game soundtracks, and I wanted an AI to guide me.</p>
   <p>Then I thought I could build a working prototype of my own DAW with Claude Code, where an AI agent helps you make the track and explains what it does. So I built it. It grew into a music studio in the browser. You and the agent work on the same project, you see each change and why, and one click undoes the agent's whole turn.</p>
-  <p>Later I thought I might as well make it public. Along the way I realized that I really like music tech, and I'd like to work in it.</p>
+  <p>Later I thought I might as well make it public.</p>
 
   <h2>Try it</h2>
   <p><a href="/app/">Open the app</a> on a computer, in Chrome or Edge.</p>
@@ -70,20 +79,7 @@ dialog img { display: block; max-width: 96vw; max-height: 94vh; }
   <h2>How I worked with the agent</h2>
   <p>It took many sessions, not one prompt. Claude Code wrote the code. I decided what to build, set the rules and tested the result.</p>
 
-  <h3>Context engineering</h3>
-  <p>A short rules file loads into every session, so it stays under 15 KB. Each area, such as the synth, the mixer or playback, has its own note, and the agent reads it before changing that area. A knowledge graph of the code answers questions about its structure.</p>
-
-  <h3>Prompt engineering</h3>
-  <p>Big features started with research, then a written spec and plan, then code. Inside the product, tool descriptions are short and an error tells the agent what to do next. The agent also has more than 100 small guides on music production and loads them when it needs them.</p>
-
-  <h3>Harness engineering</h3>
-  <ul>
-    <li>Hooks show the project status when a session starts and update the graph when it ends.</li>
-    <li>My own skills check a release for private leaks and try a page on a simulated first-time user.</li>
-    <li>Several agents worked in parallel, each in its own git worktree, and their changes were reviewed.</li>
-    <li>Type checks, unit tests and end-to-end tests catch regressions.</li>
-    <li>In test sessions an agent made tracks through MCP. The problems it ran into became the next fixes.</li>
-  </ul>
+  <p>In practice this was context, prompt and harness engineering. A short rules file loads into every session, and the agent reads the note on an area before changing it. Big features started with research, a written spec and a plan. Type checks and tests catch regressions. In test sessions an agent made tracks through MCP, and the problems it ran into became the next fixes.</p>
 
   <h2>How it works</h2>
 
