@@ -50,7 +50,7 @@ dialog img { display: block; max-width: 96vw; max-height: 94vh; }
 
   <h2>How Meloduo happened</h2>
   <p>I wanted to make a track for a game, and I didn't want to download a desktop DAW and a pile of plugins for it. So I looked at browser DAWs. But I had no idea how to write game soundtracks, and I wanted an AI to guide me.</p>
-  <p>Then I figured Claude Code could quickly build me my own DAW, one that an AI agent can edit through MCP, to help with the track and explain what it does. So I vibe coded it. It grew into a music studio in the browser, where the agent edits the project together with you. You see each change and why it was made, and one click undoes the agent's whole turn.</p>
+  <p>Then I thought I could build a working prototype of my own DAW with Claude Code, where an AI agent helps you make the track and explains what it does. So I built it. It grew into a music studio in the browser. You and the agent work on the same project, you see each change and why, and one click undoes the agent's whole turn.</p>
   <p>Later I thought I might as well make it public. Along the way I realized that I really like music tech, and I'd like to work in it.</p>
 
   <h2>Try it</h2>
@@ -68,7 +68,7 @@ dialog img { display: block; max-width: 96vw; max-height: 94vh; }
   </div>
 
   <h2>How I worked with the agent</h2>
-  <p>It took many sessions, not one prompt. Claude Code wrote the code. I decided what it should do, set the rules and tested the result.</p>
+  <p>It took many sessions, not one prompt. Claude Code wrote the code. I decided what to build, set the rules and tested the result.</p>
 
   <h3>Context engineering</h3>
   <p>A short rules file loads into every session, so it stays under 15 KB. Each area, such as the synth, the mixer or playback, has its own note, and the agent reads it before changing that area. A knowledge graph of the code answers questions about its structure.</p>
@@ -88,7 +88,10 @@ dialog img { display: block; max-width: 96vw; max-height: 94vh; }
   <h2>How it works</h2>
 
   <h3>The agent</h3>
-  <p>Meloduo has no built-in AI. MCP (Model Context Protocol) is an open standard that lets AI apps such as Claude Code use tools. A small bridge on your computer connects the agent to the browser tab. The tab offers more than 60 tools for notes, instruments, the mixer, effects and rendering. It checks every call and applies it to the project you see. The agent cannot hear, so it renders the track and reads loudness, peaks and the spectrum.</p>
+  <p>Meloduo has no built-in AI. MCP (Model Context Protocol) is an open standard that lets AI apps such as Claude Code use tools. A small bridge on your computer connects the agent to the browser tab. The tab offers more than 60 tools for notes, instruments, the mixer, effects and rendering. It checks every call and applies it to the project you see. Each edit the agent makes applies fully or not at all, and Ctrl+Z undoes it as one step. If the project changed since the agent last looked, its next edit is rejected once with a list of the changes, so it sees them before editing again. The agent cannot hear, so it renders the track and reads loudness, peaks and the spectrum.</p>
+
+  <h3>The frontend</h3>
+  <p>The app is React and TypeScript. The core with the project, the commands and undo has no DOM, so tests run it without a browser. The playlist and the piano roll are drawn on Canvas.</p>
 
   <h3>The scheduler</h3>
   <p>Browser timers are imprecise and slow down in a background tab. So a Web Worker only wakes the main thread every 25 ms. The scheduler then looks 150 ms ahead, plus the audio buffer, and gives every note an exact time on the audio clock. It is plain TypeScript with no audio inside. When a loop ends within those 150 ms, the scheduler splits the window at that point.</p>
@@ -108,7 +111,7 @@ dialog img { display: block; max-width: 96vw; max-height: 94vh; }
   </ul>
 
   <h2>The code</h2>
-  <p>The panels are React and the grids are Canvas. The <a href="https://github.com/meloduo/meloduo-agent">agent bridge and skills</a> are open source. The app's code is private for now.</p>
+  <p>The <a href="https://github.com/meloduo/meloduo-agent">agent bridge and skills</a> are open source. The app's code is private for now.</p>
 
   <h2>Say hello</h2>
   <p><a href="mailto:shumchenko.ilya@gmail.com">shumchenko.ilya@gmail.com</a><br><a href="https://www.linkedin.com/in/ilya-shumchenko/">LinkedIn</a></p>
