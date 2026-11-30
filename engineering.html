@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Meloduo happened | Ilya Shumchenko</title>
+<meta name="description" content="Why I made Meloduo, a music studio in the browser that an AI agent edits with you.">
+<link rel="canonical" href="https://meloduo.github.io/engineering.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/geist.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Geist'; src: url(/geist.woff2) format('woff2'); font-weight: 100 900; font-display: optional; }
+:root { --bg: #0f1117; --text: #e8eaf0; --soft: #c9cdd8; --dim: #8d94a6; --you: #3d9bff; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--soft); font: 17px/1.65 'Geist', system-ui, sans-serif; }
+main { max-width: 62ch; margin-inline: auto; padding: 64px 24px 96px; }
+a { color: var(--you); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--you); outline-offset: 3px; border-radius: 6px; }
+h1 { color: var(--text); font-size: 44px; letter-spacing: -0.03em; line-height: 1.1; margin: 48px 0 16px; }
+h2 { color: var(--text); font-size: 26px; letter-spacing: -0.02em; line-height: 1.2; margin: 56px 0 14px; padding-top: 28px; border-top: 1px solid #2b303c; }
+h3 { color: var(--text); font-size: 17px; margin: 28px 0 4px; }
+p, ul { margin: 0 0 14px; }
+ul { padding-left: 22px; }
+.path { color: var(--dim); font-size: 15px; }
+.dim { color: var(--dim); }
+.home { color: var(--text); font-weight: 650; text-decoration: none; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 12px; margin-top: 24px; }
+.shots figure { margin: 0; }
+.shots .wide { grid-column: 1 / -1; }
+.shots a { display: block; cursor: zoom-in; }
+.shots img { display: block; width: 100%; height: auto; border: 1px solid #2b303c; border-radius: 8px; }
+.shots .half img { aspect-ratio: 3 / 2; object-fit: cover; object-position: top; }
+.shots img[src$="agent.jpg"] { object-position: 50% 48%; } /* the thumbnail shows value changes, not the panel header */
+.shots .half img[src$="guitar.jpg"] { object-position: 12% 0; }
+.shots .half img[src$="playlist.jpg"], .shots .half img[src$="pianoroll.jpg"] { object-position: left top; }
+figcaption { margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--dim); }
+dialog { padding: 0; border: 1px solid #2b303c; border-radius: 10px; background: var(--bg); max-width: 96vw; max-height: 94vh; overflow: hidden; }
+dialog::backdrop { background: #000d; }
+dialog button { display: block; padding: 0; border: 0; background: none; cursor: zoom-out; }
+dialog img { display: block; max-width: 96vw; max-height: 94vh; }
+</style>
+<script async src="/app/analytics.js"></script>
+</head>
+<body>
+<main>
+  <a class="home" href="/">Meloduo</a>
+
+  <h1>Hi, I'm Ilya</h1>
+  <p>I'm a frontend developer, six years with React and TypeScript. I've also written music of my own.</p>
+
+  <h2>How Meloduo happened</h2>
+  <p>I wanted to make a track for a game, and I didn't want to download a desktop DAW and a pile of plugins for it. So I looked at browser DAWs. But I had no idea how to write game soundtracks, and I wanted an AI to guide me.</p>
+  <p>Then I figured Claude Code could quickly build me my own DAW, one that an AI agent can edit through MCP, to help with the track and explain what it does. So I vibe coded it. It grew into a music studio in the browser, where the agent edits the project together with you. You see each change and why it was made, and one click undoes the agent's whole turn.</p>
+  <p>Later I thought I might as well make it public. Along the way I realized that I really like music tech, and I'd like to work in it.</p>
+
+  <h2>Try it</h2>
+  <p><a href="/app/">Open the app</a> on a computer, in Chrome or Edge.</p>
+  <div class="shots">
+    <figure class="wide"><a href="/golpe.webp"><img src="/golpe.webp" width="2000" height="1333" loading="lazy" alt="The app with the playlist, the channel rack, the guitar view and the agent panel."></a><figcaption>The whole app</figcaption></figure>
+    <figure class="half"><a href="/golpe-playlist.jpg"><img src="/golpe-playlist.jpg" width="2112" height="1080" loading="lazy" alt="The playlist with every track and section of a finished demo song."></a><figcaption>Playlist: the whole track</figcaption></figure>
+    <figure class="half"><a href="/golpe-pianoroll.jpg"><img src="/golpe-pianoroll.jpg" width="1632" height="760" loading="lazy" alt="The piano roll with three pad chords."></a><figcaption>Piano roll</figcaption></figure>
+    <figure class="half"><a href="/golpe-guitar.jpg"><img src="/golpe-guitar.jpg" width="1668" height="323" loading="lazy" alt="The guitar view with the chords G, F and E, the strings and the strumming hand."></a><figcaption>Guitar view: chords and strums</figcaption></figure>
+    <figure class="half"><a href="/golpe-mixer.jpg"><img src="/golpe-mixer.jpg" width="1632" height="641" loading="lazy" alt="The mixer with channel faders, meters and the inserts of one channel."></a><figcaption>Mixer</figcaption></figure>
+    <figure class="half"><a href="/golpe-synth.jpg"><img src="/golpe-synth.jpg" width="1080" height="929" loading="lazy" alt="The synth window with oscillators, filter, envelope, unison and LFO."></a><figcaption>Synth</figcaption></figure>
+    <figure class="half"><a href="/golpe-nylon.jpg"><img src="/golpe-nylon.jpg" width="1080" height="888" loading="lazy" alt="The guitar window with the neck and the pluck, string and body settings."></a><figcaption>Guitar instrument</figcaption></figure>
+    <figure class="half"><a href="/golpe-eq.jpg"><img src="/golpe-eq.jpg" width="1140" height="788" loading="lazy" alt="The equalizer with three bands over a live spectrum."></a><figcaption>EQ</figcaption></figure>
+    <figure class="half"><a href="/golpe-agent.jpg"><img src="/golpe-agent.jpg" width="476" height="960" loading="lazy" alt="The agent panel listing fader and limiter changes, with the reason for each."></a><figcaption>The agent's log: each change and why</figcaption></figure>
+  </div>
+
+  <h2>How I worked with the agent</h2>
+  <p>It took many sessions, not one prompt. Claude Code wrote the code. I decided what it should do, set the rules and tested the result.</p>
+
+  <h3>Context engineering</h3>
+  <p>A short rules file loads into every session, so it stays under 15 KB. Each area, such as the synth, the mixer or playback, has its own note, and the agent reads it before changing that area. A knowledge graph of the code answers questions about its structure.</p>
+
+  <h3>Prompt engineering</h3>
+  <p>Big features started with research, then a written spec and plan, then code. Inside the product, tool descriptions are short and an error tells the agent what to do next. The agent also has more than 100 small guides on music production and loads them when it needs them.</p>
+
+  <h3>Harness engineering</h3>
+  <ul>
+    <li>Hooks show the project status when a session starts and update the graph when it ends.</li>
+    <li>My own skills check a release for private leaks and try a page on a simulated first-time user.</li>
+    <li>Several agents worked in parallel, each in its own git worktree, and their changes were reviewed.</li>
+    <li>Type checks, unit tests and end-to-end tests catch regressions.</li>
+    <li>In test sessions an agent made tracks through MCP. The problems it ran into became the next fixes.</li>
+  </ul>
+
+  <h2>How it works</h2>
+
+  <h3>The agent</h3>
+  <p>Meloduo has no built-in AI. MCP (Model Context Protocol) is an open standard that lets AI apps such as Claude Code use tools. A small bridge on your computer connects the agent to the browser tab. The tab offers more than 60 tools for notes, instruments, the mixer, effects and rendering. It checks every call and applies it to the project you see. The agent cannot hear, so it renders the track and reads loudness, peaks and the spectrum.</p>
+
+  <h3>The scheduler</h3>
+  <p>Browser timers are imprecise and slow down in a background tab. So a Web Worker only wakes the main thread every 25 ms. The scheduler then looks 150 ms ahead, plus the audio buffer, and gives every note an exact time on the audio clock. It is plain TypeScript with no audio inside. When a loop ends within those 150 ms, the scheduler splits the window at that point.</p>
+
+  <h3>The audio pipeline</h3>
+  <p class="path">scheduler → instrument → channel effects → sends and buses → master → speakers</p>
+  <p>The instruments are mainly AudioWorklets. The synth first built a graph of audio nodes for every note. In a 12 second test with 8 heavy parts, that version had 1051 dropouts. With one worklet node per channel, the same test had 1. Plugin latency is compensated across channels, sends and buses. Export and the agent's render run the same mix offline. Chrome does not free an offline context that has loaded a worklet, so each render runs in a temporary iframe.</p>
+
+  <h3>The DSP</h3>
+  <p>The sound processing is TypeScript, separate from the worklets that run it, so tests can run it in Node.</p>
+  <ul>
+    <li>Guitar: a physical model of each string (extended Karplus-Strong).</li>
+    <li>Acoustic drums: modal synthesis.</li>
+    <li>Reverb: a feedback delay network with 8 or 16 lines.</li>
+    <li>Guitar amp: antiderivative antialiasing with 4× oversampling.</li>
+    <li>Limiter: looks 2 ms ahead at the true peak.</li>
+  </ul>
+
+  <h2>The code</h2>
+  <p>The panels are React and the grids are Canvas. The <a href="https://github.com/meloduo/meloduo-agent">agent bridge and skills</a> are open source. The app's code is private for now.</p>
+
+  <h2>Say hello</h2>
+  <p><a href="mailto:shumchenko.ilya@gmail.com">shumchenko.ilya@gmail.com</a><br><a href="https://www.linkedin.com/in/ilya-shumchenko/">LinkedIn</a></p>
+  <p class="dim">Ilya Shumchenko</p>
+</main>
+<dialog id="zoom"><form method="dialog"><button aria-label="Close"><img alt=""></button></form></dialog>
+<script>
+// Phones keep the plain link: the image opens on its own and can be pinched.
+document.querySelector('.shots').addEventListener('click', (e) => {
+  const link = e.target.closest('a');
+  if (!link || innerWidth < 700 || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const zoom = document.getElementById('zoom'), big = zoom.querySelector('img');
+  big.src = link.href;
+  big.alt = link.querySelector('img').alt;
+  zoom.showModal();
+});
+</script>
+</body>
+</html>

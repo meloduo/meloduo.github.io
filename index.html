@@ -215,7 +215,7 @@ pre code { background: none; padding: 0; }
 
 
 /* Roadmap: an arrangement. Stages are clips on one lane, the playhead marks where we are. */
-.arr { list-style: none; padding: 0; margin: 44px 0 0; display: grid; grid-template-columns: 1.4fr 1.75fr 2.2fr 1.75fr 1.9fr; position: relative; }
+.arr { list-style: none; padding: 0; margin: 44px 0 0; display: grid; grid-template-columns: 1.4fr 1.75fr 2.2fr 1.9fr; position: relative; }
 .arr::before { content: ''; position: absolute; inset: 0 0 auto; height: 96px; border: 1px solid var(--line); border-radius: 12px; pointer-events: none;
   background:
     linear-gradient(var(--line), var(--line)) 0 30px / 100% 1px no-repeat,
@@ -239,7 +239,6 @@ pre code { background: none; padding: 0; }
 .arr > li:nth-child(2) .clip { background-position: 0 0, 20px 32px, 2px 26px, 26px 39px, 0 0; }
 .arr > li:nth-child(3) .clip { background-position: 0 0, 14px 39px, 30px 26px, 3px 32px, 0 0; }
 .arr > li:nth-child(4) .clip { background-position: 0 0, 25px 26px, 8px 39px, 18px 32px, 0 0; }
-.arr > li:nth-child(5) .clip { background-position: 0 0, 3px 32px, 22px 26px, 12px 39px, 0 0; }
 .arr > li:last-child .clip { margin-right: 0; border-right: 0; border-radius: 7px 0 0 7px; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
 /* The playhead is one shape (head and stem in one polygon), so the head stays centred at any zoom. */
 .arr .ph { position: absolute; top: 18px; left: 78%; width: 12px; height: 78px; margin-left: -6px; z-index: 2; filter: drop-shadow(0 0 5px var(--c)); pointer-events: none; }
@@ -674,7 +673,7 @@ ul.acts li { margin: 4px 0; }
         <tr><th scope="row">Every change explained</th><td class="us yes">Yes</td><td>No</td><td>—</td><td>Sometimes</td></tr>
         <tr><th scope="row">Undo what you don't like</th><td class="us yes">One turn at a time</td><td>Regenerate</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
         <tr><th scope="row">Works with the AI you already use</th><td class="us yes">Any MCP client</td><td>No</td><td>—</td><td>Built-in only</td></tr>
-        <tr><th scope="row">Pro instruments and third-party plugins</th><td class="us">Built-in and web plugins; VST later</td><td>—</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Pro instruments and third-party plugins</th><td class="us">Built-in and web plugins</td><td>—</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
         <tr><th scope="row">You stay in control</th><td class="us yes">Yes</td><td>Partly</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
       </tbody>
     </table></div>
@@ -690,7 +689,7 @@ ul.acts li { margin: 4px 0; }
       <div class="inst" style="--c: var(--green)"><h3><span class="chip"></span>Guitar</h3><p>Guitar and bass voices with strums, golpe and rasgueado, rhythm lines per bar, amp models, cabinets and pedals.</p></div>
       <div class="inst" style="--c: var(--violet)"><h3><span class="chip"></span>808</h3><p>A melodic 808 with glide, drive and presence.</p></div>
       <div class="inst" style="--c: #7cc4ff"><h3><span class="chip"></span>Sampler</h3><p>Your own audio: import it, stretch it to the tempo, slice breaks and vocals.</p></div>
-      <div class="inst soon" style="--c: var(--dim)"><h3>More on the way</h3><p>New instruments and effects, deeper versions of these, and VST plugins through a desktop app.</p></div>
+      <div class="inst soon" style="--c: var(--dim)"><h3>More on the way</h3><p>New instruments and effects, deeper versions of these.</p></div>
     </div>
     <div class="shows">
       <div class="show strum">
@@ -832,7 +831,7 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
 
   <section class="wrap" id="roadmap">
     <h2>Where it is going</h2>
-    <p class="prose dim">First a smarter agent and deeper sound. Then a full studio. Right after it, several people can work in one project live: make music with friends or teach a class. Cloud sync and built-in models come after that. The studio runs in your browser. Your feedback decides the order.</p>
+    <p class="prose dim">First a smarter agent and deeper sound. Then a full studio. Later, several people can edit one project live. The studio runs in your browser. Your feedback decides the order.</p>
     <ol class="arr">
       <li class="here" style="--c: var(--green)"><p class="when">Now</p><span class="ph" aria-hidden="true"></span><h3 class="clip">Working today</h3><ul>
         <li>The studio above, free</li>
@@ -850,20 +849,11 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
         <li>Full automation, track freeze, export with dither and FLAC</li>
         <li>Time signature changes inside a song</li>
       </ul></li>
-      <li style="--c: var(--agent)"><p class="when">Right after</p><h3 class="clip">Together</h3><ul>
-        <li>Several people edit one project live and see each other's changes</li>
-        <li>Invite to edit or to view only</li>
-        <li>Music lessons: students watch the teacher's project live</li>
-        <li>Everyone brings an agent and undoes their own edits</li>
+      <li style="--c: var(--agent)"><p class="when">Later</p><h3 class="clip">Together and more</h3><ul>
+        <li>Several people edit one project live</li>
         <li>Chat with the agent in the tab: paste your own API key, no terminal</li>
-      </ul></li>
-      <li style="--c: var(--teal)"><p class="when">Later</p><h3 class="clip">Cloud sync and more</h3><ul>
         <li>A history of agent turns: listen to two versions, restore any turn</li>
-        <li>Your projects on every device, share by link</li>
-        <li>Built-in models: no key, no setup</li>
-        <li>Classes for schools: the agent tutors, the teacher reviews</li>
         <li>Sample and loop library, acoustic instruments</li>
-        <li>VST plugins through a desktop app</li>
         <li>Works offline, more languages</li>
       </ul></li>
     </ol>
@@ -931,7 +921,7 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
       <li><b>Your projects live in this browser.</b> There is no cloud copy, and clearing site data deletes them. Save a project file as a backup.</li>
       <li><b>No built-in chat.</b> Bring your own agent and its subscription.</li>
       <li><b>No accounts, no cookies.</b> Meloduo has no server. Google Tag Manager counts visits to the site and the app, with cookies turned off. Your projects leave your browser only through the bridge you run, or in a problem report if you attach the project file. Feedback goes out only when you send it.</li>
-      <li><b>No VST plugins yet.</b> Browsers cannot run them; VST support is planned through a desktop app. Web plugins in the WAM 2.0 format load in the mixer.</li>
+      <li><b>No VST plugins yet.</b> Browsers cannot run them. Web plugins in the WAM 2.0 format load in the mixer.</li>
     </ul>
     <div style="margin-top:44px">
       <details><summary>Is it free?</summary><p>Yes. You pay only for your own AI agent, if it is a paid one.</p></details>
@@ -960,7 +950,7 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
       <p class="credits">Built with React (MIT), Web Audio Modules (MIT), lamejs for MP3 export (LGPL-3.0), Signalsmith Stretch (MIT) and the Geist font (SIL OFL 1.1): <a href="licenses.txt">licenses</a>. Claude Code, Cursor, VS Code, Codex and other product names here are trademarks of their owners; Meloduo is not affiliated with them.</p>
       <p class="credits">© 2026 Ilya Shumchenko</p>
     </div>
-    <div class="foot-links"><a href="https://github.com/meloduo/meloduo-agent">Bridge and skills on GitHub</a><a href="privacy.html">Privacy</a><a data-link="contact" href="mailto:meloduo.demo@gmail.com">Contact</a></div>
+    <div class="foot-links"><a href="engineering.html">About the author</a><a href="https://github.com/meloduo/meloduo-agent">Bridge and skills on GitHub</a><a href="privacy.html">Privacy</a><a data-link="contact" href="mailto:meloduo.demo@gmail.com">Contact</a></div>
   </div>
 </footer>
 
