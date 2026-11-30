@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="tbBEuJRsktVzKbs0zWNwHEaid8Tt6kUqgvfY365qU2o" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meloduo: a free browser studio your AI agent edits live</title>
+<title>Meloduo: a music studio you share with your AI agent</title>
 <meta name="description" content="A free music studio in your browser. Your AI agent writes notes, designs sounds and mixes in your open project, and one click undoes its whole turn.">
 <link rel="canonical" href="https://meloduo.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Meloduo">
-<meta property="og:title" content="Meloduo: a free browser studio your AI agent edits live">
+<meta property="og:title" content="Meloduo: a music studio you share with your AI agent">
 <meta property="og:description" content="Free, no account. Your AI agent edits the project open in your tab, explains every edit, and one click undoes its whole turn.">
 <meta property="og:image" content="https://meloduo.github.io/og.png">
 <meta property="og:image:width" content="1200">
@@ -64,7 +64,7 @@ nav.links button.pill { background: transparent; font: inherit; cursor: pointer;
 /* Hero */
 .hero { padding: 64px 0 0; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; }
-h1 { font-size: clamp(42px, 7vw, 88px); line-height: 0.98; letter-spacing: -0.045em; font-weight: 750; margin: 0 0 24px; max-width: 13ch; }
+h1 { font-size: clamp(40px, 5.2vw, 68px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 750; margin: 0 0 24px; max-width: 20ch; }
 .lede { font-size: 20px; color: var(--soft); max-width: 56ch; margin: 0 0 32px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font: 600 16px/1 'Geist', system-ui, sans-serif; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .12s, background .15s, border-color .15s; }
@@ -208,58 +208,6 @@ pre { margin: 0; padding: 14px 16px; white-space: pre-wrap; overflow-wrap: anywh
 code { font: 0.9em ui-monospace, 'Cascadia Code', Consolas, monospace; background: var(--panel-2); padding: 1px 5px; border-radius: 4px; }
 pre code { background: none; padding: 0; }
 
-/* Who */
-.who-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 56px; margin-top: 32px; }
-.who-grid p { color: var(--dim); margin: 0; }
-
-
-
-/* Roadmap: an arrangement. Stages are clips on one lane, the playhead marks where we are. */
-.arr { list-style: none; padding: 0; margin: 44px 0 0; display: grid; grid-template-columns: 1.4fr 1.75fr 2.2fr 1.9fr; position: relative; }
-.arr::before { content: ''; position: absolute; inset: 0 0 auto; height: 96px; border: 1px solid var(--line); border-radius: 12px; pointer-events: none;
-  background:
-    linear-gradient(var(--line), var(--line)) 0 30px / 100% 1px no-repeat,
-    repeating-linear-gradient(90deg, #ffffff0a 0 1px, transparent 1px 48px) 0 31px / 100% 64px no-repeat,
-    repeating-linear-gradient(90deg, #ffffff14 0 1px, transparent 1px 48px) 0 20px / 100% 10px no-repeat,
-    var(--panel); }
-.arr > li { position: relative; min-width: 0; }
-.arr .when { position: relative; height: 30px; margin: 0; padding: 0 0 0 12px; font-size: 13px; font-weight: 600; line-height: 30px; color: var(--c); white-space: nowrap; }
-.arr .when::before { content: ''; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; border-radius: 1px; background: var(--c); }
-.arr > li:first-child .when { padding-left: 14px; }
-.arr > li:first-child .when::before { left: 4px; }
-.arr .clip { --n: color-mix(in srgb, var(--c) 70%, #fff 10%); position: relative; height: 50px; margin: 8px 4px 0 2px; padding: 0 8px; border: 1px solid color-mix(in srgb, var(--c) 60%, transparent); border-radius: 7px; overflow: hidden;
-  font-size: 13px; font-weight: 650; line-height: 20px; letter-spacing: 0; white-space: nowrap; text-overflow: ellipsis; color: #fff;
-  background:
-    linear-gradient(color-mix(in srgb, var(--c) 58%, transparent), color-mix(in srgb, var(--c) 58%, transparent)) 0 0 / 100% 20px no-repeat,
-    repeating-linear-gradient(90deg, var(--n) 0 12px, transparent 12px 31px) 6px 26px / 100% 2px no-repeat,
-    repeating-linear-gradient(90deg, var(--n) 0 22px, transparent 22px 37px) 18px 32px / 100% 2px no-repeat,
-    repeating-linear-gradient(90deg, var(--n) 0 8px, transparent 8px 19px) 10px 39px / 100% 2px no-repeat,
-    color-mix(in srgb, var(--c) 16%, var(--panel-2)); }
-.arr > li:first-child .clip { margin-left: 6px; }
-.arr > li:nth-child(2) .clip { background-position: 0 0, 20px 32px, 2px 26px, 26px 39px, 0 0; }
-.arr > li:nth-child(3) .clip { background-position: 0 0, 14px 39px, 30px 26px, 3px 32px, 0 0; }
-.arr > li:nth-child(4) .clip { background-position: 0 0, 25px 26px, 8px 39px, 18px 32px, 0 0; }
-.arr > li:last-child .clip { margin-right: 0; border-right: 0; border-radius: 7px 0 0 7px; -webkit-mask-image: linear-gradient(90deg, #000 55%, transparent); mask-image: linear-gradient(90deg, #000 55%, transparent); }
-/* The playhead is one shape (head and stem in one polygon), so the head stays centred at any zoom. */
-.arr .ph { position: absolute; top: 18px; left: 78%; width: 12px; height: 78px; margin-left: -6px; z-index: 2; filter: drop-shadow(0 0 5px var(--c)); pointer-events: none; }
-.arr .ph::before { content: ''; position: absolute; inset: 0; background: var(--c); clip-path: polygon(0 0, 100% 0, 7px 8px, 7px 100%, 5px 100%, 5px 8px); }
-.arr ul { margin: 28px 0 0; padding: 0 18px 0 4px; list-style: none; color: var(--soft); font-size: 15px; line-height: 1.5; }
-.arr > li:first-child ul { padding-left: 6px; }
-.arr ul li { margin: 0 0 9px; padding-left: 13px; position: relative; }
-.arr ul li::before { content: ''; position: absolute; left: 0; top: .6em; width: 6px; height: 3px; border-radius: 1px; background: var(--c); }
-@media (max-width: 1120px) { .arr .clip { font-size: 12px; padding: 0 6px; } }
-@media (max-width: 920px) {
-  .arr { grid-template-columns: 1fr; margin-top: 32px; }
-  .arr::before { display: none; }
-  .arr > li { padding: 0 0 30px; }
-  .arr .when, .arr > li:first-child .when { padding-left: 12px; }
-  .arr > li:first-child .when::before { left: 0; }
-  .arr .clip, .arr > li:first-child .clip { margin: 4px 0 0; }
-  .arr ul, .arr > li:first-child ul { margin-top: 16px; padding: 0; }
-  .arr .ph { top: auto; bottom: 12px; left: 0; right: 0; width: auto; height: 2px; margin: 0; }
-  .arr .ph::before { clip-path: none; }
-}
-
 /* Feedback */
 .talk { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
 .talk p.small { font-size: 15px; margin-top: 24px; }
@@ -339,7 +287,7 @@ footer a { color: var(--dim); }
 
 /* Why: a real comparison, so a table */
 .compare-scroll { overflow-x: auto; }
-.compare { width: 100%; max-width: 1040px; min-width: 640px; margin-top: 32px; border-collapse: collapse; font-size: 15px; }
+.compare { width: 100%; max-width: 820px; margin-top: 32px; border-collapse: collapse; font-size: 15px; }
 .compare th, .compare td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--line); }
 .compare thead th { color: var(--dim); font-weight: 600; font-size: 14px; }
 .compare tbody th { font-weight: 500; color: var(--soft); }
@@ -373,7 +321,7 @@ footer .credits { font-size: 13px; }
   .privacy { grid-template-columns: 1fr; }
   .compare { font-size: 13px; } .compare th, .compare td { padding: 10px 8px; }
 }
-@media (max-width: 359px) { .compare tbody th { width: 136px; } .compare .us { width: 120px; } .compare th, .compare td { padding-inline: 6px; } }
+@media (max-width: 420px) { .compare th, .compare td { padding-inline: 5px; } }
 /* Five stages of one track */
 .roll-hint { display: flex; justify-content: space-between; gap: 16px; }
 .roll-hint .keys { flex-shrink: 0; }
@@ -504,7 +452,7 @@ kbd { font: 600 11px/1 'Geist', system-ui, sans-serif; color: var(--soft); backg
   .wrap { padding-inline: 16px; }
   body { font-size: 16px; }
   .lede { font-size: 18px; }
-  ol.steps, .shelf, .lists, .who-grid, .limits { grid-template-columns: 1fr; }
+  ol.steps, .shelf, .lists, .limits { grid-template-columns: 1fr; }
   .legend, .lcd { display: none; }
   .fb-foot, .fb-lane { grid-template-columns: 1fr; }
   .fb-lane > b { padding: 0; }
@@ -522,7 +470,7 @@ button.share, .touch-note, .touch-only { display: none; }
   button.share { display: inline-flex; }
   .touch-note { display: block; margin: 16px 0 0; font-size: 14px; color: var(--dim); }
 }
-/* Audit fixes: skip link, section menu, swipe cue, setup actions, touch targets, focus */
+/* Audit fixes: skip link, section menu, setup actions, touch targets, focus */
 .skip { position: absolute; left: 16px; top: -60px; z-index: 30; padding: 10px 16px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--you); color: var(--text); }
 .skip:focus { top: 12px; }
 details.jump { display: none; position: relative; }
@@ -533,9 +481,6 @@ details.jump div { position: absolute; right: 0; top: 100%; display: grid; min-w
 details.jump:not([open]) div { display: none; }
 details.jump div a { padding: 10px 12px; border-radius: 6px; color: var(--soft); }
 @media (max-width: 920px) { details.jump { display: block; } nav.links { gap: 16px; } }
-.swipe { display: none; margin: 24px 0 -20px; font-size: 14px; }
-#why.scrolls .swipe { display: block; }
-#why.scrolls .compare-scroll:not(.end) { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
 ul.acts { margin: 0; padding-left: 18px; }
 ul.acts li { margin: 4px 0; }
 .fb-body:focus-within { box-shadow: inset 0 0 0 2px var(--you); }
@@ -559,9 +504,9 @@ ul.acts li { margin: 4px 0; }
       <a class="hide-sm" href="#inside">Studio</a>
       <a class="hide-sm" href="#setup">Connect</a>
       <a class="hide-sm" href="#privacy">Privacy</a>
-      <a class="hide-sm" href="#roadmap">Roadmap</a>
-      <a class="hide-sm" href="#talk">Feedback</a>
-      <details class="jump"><summary>Sections</summary><div><a href="#roll">Demo</a><a href="#why">Why</a><a href="#inside">Studio</a><a href="#setup">Connect</a><a href="#privacy">Privacy</a><a href="#roadmap">Roadmap</a><a href="#talk">Feedback</a><a href="#limits">Know before you start</a></div></details>
+      <a class="hide-sm" href="#roadmap">Next</a>
+      <a class="hide-sm" href="#talk">Write to me</a>
+      <details class="jump"><summary>Sections</summary><div><a href="#roll">Demo</a><a href="#why">Compare</a><a href="#inside">Studio</a><a href="#setup">Connect</a><a href="#privacy">Privacy</a><a href="#roadmap">Next</a><a href="#talk">Write to me</a><a href="#limits">Know before you start</a></div></details>
       <a class="pill open-app" href="app/">Open the app</a>
       <button class="pill share" type="button">Send link</button>
     </nav>
@@ -570,13 +515,13 @@ ul.acts li { margin: 4px 0; }
 
 <main id="main" tabindex="-1">
   <div class="wrap hero">
-    <h1>A free browser studio your AI agent edits live.</h1>
-    <p class="lede">Meloduo is a free music studio in your browser: no account, no DAW to buy. Connect the AI agent you already use: it writes notes, shapes sounds and mixes in the project open in your tab. You see every edit and the reason for it. One click undoes its whole turn.</p>
+    <h1>A music studio you share with your AI agent.</h1>
+    <p class="lede">Meloduo runs in your browser. Connect the AI agent you already use. It writes notes, shapes sounds and mixes in the project open in your tab, and says why for each change. One click undoes its whole turn.</p>
     <div class="actions">
       <a class="btn primary open-app" href="app/">Open the app</a>
       <button class="btn primary share" type="button">Send the link to your computer</button>
       <a class="btn quiet" href="#setup">Connect an agent</a>
-      <span class="note-free">Free. No account.</span>
+      <span class="note-free">A personal project. Free, no account. <a href="engineering.html">Why I made it</a></span>
     </div>
     <p class="touch-note">Meloduo works on a computer, in Chrome or Edge. Phones and tablets are not supported yet.</p>
 
@@ -663,18 +608,14 @@ ul.acts li { margin: 4px 0; }
   </div>
 
   <section class="wrap" id="why">
-    <h2>A generator gives you a file. Meloduo gives you a project.</h2>
-    <p class="prose dim">Song generators are fast, but the result is hard to change: to fix the bass you often regenerate the song. A DAW gives you full control, and weeks of learning before the first track. AI features inside big DAWs help with parts. Meloduo lets the agent you already use work on the whole project, next to you.</p>
-    <p class="swipe dim">Swipe to compare →</p><div class="compare-scroll"><table class="compare">
-      <thead><tr><th scope="col"></th><th scope="col" class="us">Meloduo</th><th scope="col">A song generator</th><th scope="col">A DAW on your own</th><th scope="col">AI features in a DAW</th></tr></thead>
+    <h2>How it compares</h2>
+    <div class="compare-scroll"><table class="compare">
+      <thead><tr><th scope="col"></th><th scope="col" class="us">Meloduo</th><th scope="col">A song generator</th><th scope="col">A desktop DAW</th></tr></thead>
       <tbody>
-        <tr><th scope="row">A first draft in minutes</th><td class="us yes">Yes</td><td class="yes">Yes</td><td>No</td><td>For parts</td></tr>
-        <tr><th scope="row">Notes, sounds and mix you can edit</th><td class="us yes">Yes</td><td>Stems at best</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-        <tr><th scope="row">Every change explained</th><td class="us yes">Yes</td><td>No</td><td>—</td><td>Sometimes</td></tr>
-        <tr><th scope="row">Undo what you don't like</th><td class="us yes">One turn at a time</td><td>Regenerate</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-        <tr><th scope="row">Works with the AI you already use</th><td class="us yes">Any MCP client</td><td>No</td><td>—</td><td>Built-in only</td></tr>
-        <tr><th scope="row">Pro instruments and third-party plugins</th><td class="us">Built-in and web plugins</td><td>—</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-        <tr><th scope="row">You stay in control</th><td class="us yes">Yes</td><td>Partly</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">A first draft in minutes</th><td class="us yes">Yes</td><td class="yes">Yes</td><td>Parts, with built-in AI</td></tr>
+        <tr><th scope="row">Every note and sound is editable</th><td class="us yes">Yes</td><td>Stems and MIDI, not the sounds</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Third-party plugins</th><td class="us">Web plugins only (VST later, in a desktop app)</td><td>No</td><td class="yes">Yes</td></tr>
+        <tr><th scope="row">Works with your own AI</th><td class="us yes">Any MCP client</td><td>No</td><td>Via MCP bridges</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -744,9 +685,7 @@ ul.acts li { margin: 4px 0; }
       <ul class="facts">
         <li><b>Undo per turn</b><span>Everything the agent did in one turn goes back with one click while that turn is the latest change.</span></li>
         <li><b>Your edits come first</b><span>If you changed the project while it was thinking, its stale edit is rejected and it sees what you did.</span></li>
-        <li><b>All or nothing</b><span>Each call applies fully or not at all.</span></li>
         <li><b>Every edit says why</b><span>One line in your language next to each change.</span></li>
-        <li><b>Producer skills</b><span>One takes a track from an idea to a master in ten stages with checks. One designs sounds by trying variants.</span></li>
       </ul>
     </div>
   </section>
@@ -769,7 +708,7 @@ ul.acts li { margin: 4px 0; }
     <div class="privacy">
       <div><h3>Stays on your computer</h3><ul><li>Your projects, in this browser's storage</li><li>Your samples and exports</li><li>The audio: rendering and analysis run locally</li></ul></div>
       <div><h3>Goes to your AI provider</h3><ul><li>The project state the agent reads: notes, channels, settings</li><li>Render reports: numbers, not audio</li><li>Your messages to the agent</li></ul></div>
-      <div><h3>What the agent cannot do through Meloduo</h3><ul><li>Open other projects in your library, record, or import your audio files</li><li>Add web plugins: it only turns the knobs of the ones you added</li><li>Make a change you cannot undo while the tab is open</li></ul></div>
+      <div><h3>What the agent cannot do through Meloduo</h3><ul><li>Open other projects in your library, record, or import your audio files</li><li>Add web plugins: it only turns the knobs of the ones you added</li><li>Leave a change that Undo cannot reverse</li></ul></div>
     </div>
     <p class="dim prose" style="margin-top:20px">GitHub hosts this site and, like any web host, sees your IP address. The site and the app load Google Tag Manager to count visits, with cookies turned off. A web plugin you add yourself loads its code from the site you got it from.</p>
     <p class="dim prose">The feedback form sends the topic, your message, this page's address, your email if you give one, and for a bug your browser and system unless you untick the box. Web3Forms relays it to my mailbox and, like any web service, sees your IP address. I use your message to reply and to plan, and your email only to reply. I delete both when you ask.</p>
@@ -819,44 +758,14 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
     </div>
   </section>
 
-  <section class="wrap" id="who">
-    <h2>Who it is for</h2>
-    <div class="who-grid">
-      <div><h3>You use AI tools and want to stay in charge</h3><p>You bring the idea and the taste. The agent does the hours of clicking, and every decision stays yours.</p></div>
-      <div><h3>You are learning to produce</h3><p>Every track comes apart: what sits on the buses, why that compressor, how the drop is built. Each edit says why.</p></div>
-      <div><h3>You produce and want help with routine</h3><p>Lay out patterns, balance levels, bounce stems, bring the master to a streaming level.</p></div>
-      <div><h3>You build with MCP</h3><p>A real app with transactional tools, conflict handling and an undo for each turn. The bridge and the skills are open.</p></div>
-    </div>
-  </section>
 
   <section class="wrap" id="roadmap">
-    <h2>Where it is going</h2>
-    <p class="prose dim">First a smarter agent and deeper sound. Then a full studio. Later, several people can edit one project live. The studio runs in your browser. Your feedback decides the order.</p>
-    <ol class="arr">
-      <li class="here" style="--c: var(--green)"><p class="when">Now</p><span class="ph" aria-hidden="true"></span><h3 class="clip">Working today</h3><ul>
-        <li>The studio above, free</li>
-        <li>Your own agent through the bridge, with a library of producer skills</li>
-        <li>Demo tracks and first-run hints</li>
-      </ul></li>
-      <li style="--c: var(--you)"><p class="when">Next</p><h3 class="clip">Smarter agent, deeper sound</h3><ul>
-        <li>A demo video</li>
-        <li>Faster renders and fewer steps for the agent</li>
-        <li>Deeper synth modulation, an auto filter and a multiband compressor</li>
-      </ul></li>
-      <li style="--c: var(--violet)"><p class="when">Then</p><h3 class="clip">A full studio</h3><ul>
-        <li>Lo-fi color, a deeper delay and reverb</li>
-        <li>Sampled instruments, starting with piano and electric piano</li>
-        <li>Full automation, track freeze, export with dither and FLAC</li>
-        <li>Time signature changes inside a song</li>
-      </ul></li>
-      <li style="--c: var(--agent)"><p class="when">Later</p><h3 class="clip">Together and more</h3><ul>
-        <li>Several people edit one project live</li>
-        <li>Chat with the agent in the tab: paste your own API key, no terminal</li>
-        <li>A history of agent turns: listen to two versions, restore any turn</li>
-        <li>Sample and loop library, acoustic instruments</li>
-        <li>Works offline, more languages</li>
-      </ul></li>
-    </ol>
+    <h2>What I'm working on next</h2>
+    <ul class="limits">
+      <li>A demo video</li>
+      <li>Faster renders and fewer steps for the agent</li>
+      <li>Deeper synth modulation, an auto filter and a multiband compressor</li>
+    </ul>
   </section>
 
   <section class="wrap" id="talk">
@@ -920,7 +829,7 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
       <li><b>Desktop Chrome or Edge.</b> Firefox is in the automated tests; Safari may work but is not tested yet. Phones and tablets are not supported yet.</li>
       <li><b>Your projects live in this browser.</b> There is no cloud copy, and clearing site data deletes them. Save a project file as a backup.</li>
       <li><b>No built-in chat.</b> Bring your own agent and its subscription.</li>
-      <li><b>No accounts, no cookies.</b> Meloduo has no server. Google Tag Manager counts visits to the site and the app, with cookies turned off. Your projects leave your browser only through the bridge you run, or in a problem report if you attach the project file. Feedback goes out only when you send it.</li>
+      <li><b>No accounts.</b> Your projects stay in this browser: see <a href="#privacy">what leaves your computer</a>.</li>
       <li><b>No VST plugins yet.</b> Browsers cannot run them. Web plugins in the WAM 2.0 format load in the mixer.</li>
     </ul>
     <div style="margin-top:44px">
@@ -928,16 +837,15 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
       <details><summary>Does the agent make the whole song for me?</summary><p>It can take a track from an idea to a master, but it works step by step in your project. You can stop it, edit its work, or undo its latest turn.</p></details>
       <details><summary>Which agents work?</summary><p>Any client that speaks MCP. I test with Claude Code and Cline. The skills are plain SKILL.md folders, so other clients that read skills can use them too.</p></details>
       <details><summary>How is this different from MCP bridges for desktop DAWs?</summary><p>There is no DAW to buy or install: the studio runs in your browser. The agent edits the project open in your tab, so you see each change as it lands, with its reason, and one click undoes its whole turn. It cannot hear, so it renders the track and reads loudness, peaks and the spectrum before it decides.</p></details>
-      <details><summary>Does Meloduo send my music anywhere?</summary><p>No. Meloduo has no server. Only your own agent sees the project state and render numbers, and sends them to the AI provider you chose. A problem report from the app includes your project file only if you attach it. Audio never leaves your computer.</p></details>
+      <details><summary>Does Meloduo send my music anywhere?</summary><p>Only if you choose to. Meloduo has no server. Only your own agent sees the project state and render numbers, and sends them to the AI provider you chose. A problem report from the app includes your project file only if you attach it. Audio never leaves your computer.</p></details>
     </div>
   </section>
 
   <section class="wrap closing">
-    <h2>Open the studio and ask your agent for a track</h2>
+    <h2>Try it, and tell me how it went</h2>
     <div class="actions">
       <a class="btn primary open-app" href="app/">Open the app</a>
       <button class="btn primary share" type="button">Send the link to your computer</button>
-      <a class="btn quiet" href="#setup">Connect an agent</a>
     </div>
     <p class="touch-note">Meloduo works on a computer, in Chrome or Edge. Phones and tablets are not supported yet.</p>
   </section>
@@ -946,7 +854,7 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
 <footer>
   <div class="wrap">
     <div>
-      <p>Meloduo is a personal project, still in progress. Updated 30 November 2026.</p>
+      <p>Meloduo is a personal project, still in progress. Updated 1 December 2026.</p>
       <p class="credits">Built with React (MIT), Web Audio Modules (MIT), lamejs for MP3 export (LGPL-3.0), Signalsmith Stretch (MIT) and the Geist font (SIL OFL 1.1): <a href="licenses.txt">licenses</a>. Claude Code, Cursor, VS Code, Codex and other product names here are trademarks of their owners; Meloduo is not affiliated with them.</p>
       <p class="credits">© 2026 Ilya Shumchenko</p>
     </div>
@@ -1711,10 +1619,6 @@ const LINKS = {
     clientTabs.forEach((x) => x.setAttribute('aria-selected', String(x === tab)));
     document.querySelectorAll('.code[data-client]').forEach((c) => (c.hidden = c.dataset.client !== tab.dataset.client));
   }));
-  // Comparison table: a swipe cue and an edge fade only while it scrolls.
-  const why = document.getElementById('why'), box = why.querySelector('.compare-scroll');
-  const cue = () => { why.classList.toggle('scrolls', box.scrollWidth > box.clientWidth + 1); box.classList.toggle('end', box.scrollLeft + box.clientWidth >= box.scrollWidth - 2); };
-  const ro = new ResizeObserver(cue); ro.observe(box); ro.observe(box.firstElementChild); box.addEventListener('scroll', cue, { passive: true });
   // Section menu: close after a jump.
   const jump = document.querySelector('details.jump');
   jump.addEventListener('click', (e) => { if (e.target.closest('a')) jump.open = false; });
