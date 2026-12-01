@@ -485,6 +485,82 @@ ul.acts { margin: 0; padding-left: 18px; }
 ul.acts li { margin: 4px 0; }
 .fb-body:focus-within { box-shadow: inset 0 0 0 2px var(--you); }
 @media (pointer: coarse) { .pick button, .tracksw button, .copy { min-height: 44px; } .clients button { min-height: 44px; } }
+/* Demo video: a narrower window than the studio below, with its transport under the picture */
+.vid { max-width: 880px; margin: 40px 0 0; scroll-margin: 76px 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 40px 80px -40px #000; }
+.vid figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--dim); }
+.vp { position: relative; background: var(--bg); container-type: inline-size; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.vp-screen { position: relative; aspect-ratio: 16 / 9; }
+.vp video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.vp.js video { cursor: pointer; }
+.vp:focus-visible { outline: 2px solid var(--you); outline-offset: -2px; }
+.vp:not(.js) .vp-big, .vp:not(.js) .vp-bar, .vp.started .vp-big { display: none; }
+/* The button sits above the poster's title (the title starts at 38% of the picture) */
+.vp-big { position: absolute; left: 50%; top: 19%; translate: -50% -50%; display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; padding: 17px 26px; border: 0; border-radius: 14px; background: var(--green); color: #052016; font: 650 18px/1 'Geist', system-ui, sans-serif; box-shadow: 0 0 0 7px #0f1117a6, 0 20px 50px -10px #000; cursor: pointer; }
+.vp-big:hover { background: #45e3a3; }
+.vp-big svg { width: 14px; height: 14px; }
+.vp-big span { font-weight: 500; font-variant-numeric: tabular-nums; }
+.vp-bar { display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--panel-2); border-top: 1px solid var(--line); }
+.vp-bar button { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--text); cursor: pointer; }
+.vp-bar button:hover { background: #ffffff17; }
+.vp-bar button svg { width: 20px; height: 20px; }
+.vp-bar .vp-play { background: var(--green); color: #052016; }
+.vp-bar .vp-play:hover { background: #45e3a3; }
+.vp:not(.started) .vp-play, .vp-bar .vp-play.on { background: var(--panel); color: var(--text); box-shadow: 0 0 0 1px var(--line) inset; }
+.vp-bar button .b, .vp-bar button.on .a { display: none; }
+.vp-bar button.on .b { display: block; }
+.vp-time { flex: none; background: #10131a; border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; font-size: 13px; line-height: 1.3; color: var(--dim); font-variant-numeric: tabular-nums; }
+.vp-time b { font-weight: 600; color: var(--text); }
+.vp-seek { --p: 0; position: relative; flex: 1; min-width: 0; height: 40px; margin: 0 6px; cursor: pointer; touch-action: none; border-radius: 6px; }
+.vp-seek:focus-visible { outline: 2px solid var(--you); outline-offset: 3px; }
+.vp-seek i { position: absolute; left: 0; top: 50%; height: 4px; margin-top: -2px; border-radius: 2px; }
+.vp-seek .rail { right: 0; background: #ffffff33; }
+.vp-seek .fill { width: calc(var(--p) * 100%); background: var(--text); }
+.vp-seek .head { left: calc(var(--p) * 100%); width: 4px; height: 16px; margin: -8px 0 0 -2px; background: #fff; box-shadow: 0 0 0 1px #0b0d12; }
+.vp-tip { position: absolute; bottom: 36px; translate: -50% 0; display: none; padding: 4px 8px; border-radius: 6px; background: #10131a; border: 1px solid var(--line); font-size: 12px; line-height: 1.3; font-variant-numeric: tabular-nums; pointer-events: none; }
+.vp-seek.tipping .vp-tip { display: block; }
+.vp-volume { flex: none; width: 76px; margin: 0 4px 0 -4px; accent-color: var(--text); cursor: pointer; }
+.vp-volume:focus-visible { outline: 2px solid var(--you); outline-offset: 3px; }
+/* Full screen: the controls lie over the picture and fade while playing */
+.vp.full { width: 100%; height: 100%; }
+.vp.full .vp-screen { aspect-ratio: auto; height: 100%; }
+.vp.full .vp-bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; border: 0; background: linear-gradient(#0b0d1200, #0b0d12f7 24px); transition: opacity .25s; }
+.vp.idle .vp-bar { opacity: 0; pointer-events: none; }
+.vp.idle, .vp.idle video { cursor: none; }
+@media (pointer: coarse) { .vp-bar button { width: 44px; height: 44px; } .vp-volume { display: none; } }
+/* One row on phones; two only when the seek bar would get too short */
+@container (max-width: 420px) {
+  .vp-bar { gap: 2px; padding-inline: 4px; }
+  .vp-time { padding: 0 2px; border: 0; background: none; font-size: 12px; }
+  .vp-seek { margin: 0 8px; }
+  .vp-volume { width: 48px; margin-left: 0; }
+}
+@container (max-width: 300px) {
+  .vp-bar { flex-wrap: wrap; }
+  .vp-seek { order: -1; flex-basis: 100%; height: 26px; }
+  .vp-seek .vp-tip { bottom: 26px; }
+  .vp-mute { margin-left: auto; }
+}
+.vp-story { max-width: 880px; margin-top: 4px; font-size: 14px; color: var(--soft); }
+.try { margin-top: 96px; scroll-margin-top: 88px; }
+.try p { margin: 0; max-width: 62ch; font-size: 18px; color: var(--soft); }
+.try + .roll { margin-top: 28px; }
+.vp-story summary { width: fit-content; padding: 10px 0; color: var(--dim); cursor: pointer; list-style: none; }
+.vp-story summary:hover { color: var(--text); }
+.vp-story summary::after { content: ' +'; }
+.vp-story[open] summary::after { content: ' \2212'; }
+.vp-story p { margin: 0 0 8px; max-width: 70ch; }
+.vp-story ol { margin: 0 0 8px; padding-left: 20px; max-width: 70ch; }
+/* Short screens: pull the player up so the poster's first title line is on the first screen */
+@media (min-width: 601px) and (max-height: 760px) { .hero { padding-top: 32px; } .vid { margin-top: 28px; } }
+/* Phones: the app does not run there, so the video comes right after the lede */
+@media (max-width: 600px) {
+  .hero { display: flex; flex-direction: column; padding-top: 32px; }
+  .hero > * { min-width: 0; }
+  .hero > .actions, .hero > .touch-note, .hero > .try, .hero > .roll, .hero > .works { order: 1; }
+  .hero > .actions { margin-top: 24px; }
+  .vid { margin-top: 0; border-radius: 12px; }
+  .vp-big { font-size: 16px; padding: 14px 20px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -506,7 +582,7 @@ ul.acts li { margin: 4px 0; }
       <a class="hide-sm" href="#privacy">Privacy</a>
       <a class="hide-sm" href="#roadmap">Next</a>
       <a class="hide-sm" href="#talk">Write to me</a>
-      <details class="jump"><summary>Sections</summary><div><a href="#roll">Demo</a><a href="#why">Compare</a><a href="#inside">Studio</a><a href="#setup">Connect</a><a href="#privacy">Privacy</a><a href="#roadmap">Next</a><a href="#talk">Write to me</a><a href="#limits">Know before you start</a></div></details>
+      <details class="jump"><summary>Sections</summary><div><a href="#try">Demo</a><a href="#why">Compare</a><a href="#inside">Studio</a><a href="#setup">Connect</a><a href="#privacy">Privacy</a><a href="#roadmap">Next</a><a href="#talk">Write to me</a><a href="#limits">Know before you start</a></div></details>
       <a class="pill open-app" href="app/">Open the app</a>
       <button class="pill share" type="button">Send link</button>
     </nav>
@@ -525,6 +601,45 @@ ul.acts li { margin: 4px 0; }
     </div>
     <p class="touch-note">Meloduo works on a computer, in Chrome or Edge. Phones and tablets are not supported yet.</p>
 
+    <figure class="vid">
+      <div class="vp" id="vp" role="group" aria-label="Demo video player">
+        <div class="vp-screen">
+        <video src="demo.mp4" poster="demo-poster.jpg" width="1920" height="1080" preload="metadata" controls playsinline aria-label="Meloduo demo video. Scripted chat, real edits."></video>
+        <button type="button" class="vp-big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></svg>Watch the demo <span>1:14</span></button>
+        </div>
+        <div class="vp-bar">
+          <button type="button" class="vp-play" aria-label="Play"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z" fill="currentColor"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg></button>
+          <span class="vp-time"><b class="vp-cur">0:00</b> / <span class="vp-dur">1:14</span></span>
+          <div class="vp-seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="74" aria-valuenow="0" aria-valuetext="0:00 of 1:14"><i class="rail"></i><i class="fill"></i><i class="head"></i><span class="vp-tip" aria-hidden="true"></span></div>
+          <button type="button" class="vp-mute" aria-label="Mute"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5L13 4.5v15L7.5 15H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5L13 4.5v15L7.5 15H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <input class="vp-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">
+          <button type="button" class="vp-fs" aria-label="Full screen"><svg class="a" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+      <figcaption><span>Scripted chat, real edits</span><span class="vp-note">74 seconds, with sound</span></figcaption>
+    </figure>
+    <details class="vp-story">
+      <summary>What happens in the video</summary>
+      <p>Ask for a song. Watch an AI agent build it.</p>
+      <p>You ask: “I want a warm Latin pop song: Spanish guitar on top, a modern beat underneath, and a catchy tune.”</p>
+      <p>The agent answers, step by step:</p>
+      <ol>
+        <li>First the band: drums, two Spanish guitars, a deep bass and a few special sounds.</li>
+        <li>Now the tune: a short guitar melody that repeats, so it's easy to hum.</li>
+        <li>Under the tune, a second guitar strums the chords, like a real player.</li>
+        <li>Now the sound. I give the lead guitar a firmer nail attack, so the tune cuts through.</li>
+        <li>Next, the shape of the song: intro, verses and choruses. The last chorus is the biggest.</li>
+        <li>Last, the mix. First I clean up each instrument: less low rumble on the lead guitar.</li>
+        <li>Then the volumes: everything a little quieter except the lead guitar, so the tune stands out.</li>
+        <li>Done. Your song is ready: “Fuego Lento”. Press Play to hear it.</li>
+      </ol>
+      <p>You press Play and the song plays. A label points at the Undo turn button: “One click undoes the agent's whole turn.”</p>
+    </details>
+
+    <div class="try" id="try">
+      <h2>The idea in five steps</h2>
+      <p>A scripted demo, not the app. Step through the agent's work, hear each step and undo it.</p>
+    </div>
     <figure class="roll studio" id="roll" aria-label="One track, five stages of the agent's work. Press Play to hear it.">
       <div class="stages">
         <div class="tabs" role="tablist" aria-label="Production stages">
@@ -694,7 +809,7 @@ ul.acts li { margin: 4px 0; }
     <h2>How it connects, and what leaves your computer</h2>
     <p class="prose dim">Meloduo has no server and no accounts. The studio runs in your browser. A small bridge on your computer links it to the agent you already use.</p>
     <div class="flow" aria-label="Your AI provider, your agent, the Meloduo bridge on your computer and the Meloduo tab">
-      <div class="node cloud"><b>Your AI provider</b><span>Anthropic, OpenAI or another, chosen by your client</span></div>
+      <div class="node cloud"><b>Your AI provider</b><span>Anthropic, OpenAI or another, chosen by you</span></div>
       <div class="link up" aria-hidden="true"><i></i></div>
       <div class="row">
         <div class="node"><b>Your agent</b><span>any MCP client</span></div>
@@ -863,6 +978,115 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
 </footer>
 
 <p class="share-msg" id="share-msg" role="status"></p>
+
+<script>
+// Demo video player. Without this script the video keeps its native controls.
+(() => {
+  const vp = document.getElementById('vp'), v = vp.querySelector('video'), q = (s) => vp.querySelector(s);
+  const big = q('.vp-big'), bar = q('.vp-bar'), playBtn = q('.vp-play'), seek = q('.vp-seek'), tip = q('.vp-tip');
+  const cur = q('.vp-cur'), dur = q('.vp-dur'), mute = q('.vp-mute'), vol = q('.vp-volume'), fs = q('.vp-fs');
+  const length = () => v.duration || 74;
+  const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  // Firefox puts a video without controls in the Tab order.
+  v.controls = false; v.tabIndex = -1; vp.classList.add('js'); vp.tabIndex = -1; // focusable by click, not a Tab stop
+
+  // In full screen the controls fade while playing. They stay under the mouse, during a drag and while the keyboard is on one of them.
+  let timer, held = false, over = false, scrubbing = false, wakeTap = false;
+  const rest = () => { if (fsElement() === vp && !v.paused && !held && !over && !scrubbing) vp.classList.add('idle'); };
+  const wake = () => { clearTimeout(timer); vp.classList.remove('idle'); if (!v.paused) timer = setTimeout(rest, 2500); };
+  vp.addEventListener('pointermove', wake);
+  // A tap on a picture with hidden controls only brings them back.
+  vp.addEventListener('pointerdown', (e) => { wakeTap = e.pointerType === 'touch' && vp.classList.contains('idle'); held = false; wake(); });
+  vp.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') rest(); });
+  bar.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; });
+  bar.addEventListener('pointerleave', () => { over = false; });
+  vp.addEventListener('focusin', (e) => { held = e.target !== vp && e.target.matches(':focus-visible'); wake(); });
+  vp.addEventListener('focusout', () => { held = false; wake(); });
+
+  const draw = () => {
+    const t = v.currentTime, text = `${fmt(t)} of ${fmt(length())}`;
+    seek.style.setProperty('--p', t / length());
+    if (seek.getAttribute('aria-valuetext') === text) return;
+    cur.textContent = fmt(t); dur.textContent = fmt(length());
+    seek.setAttribute('aria-valuemax', Math.floor(length())); seek.setAttribute('aria-valuenow', Math.floor(t)); seek.setAttribute('aria-valuetext', text);
+  };
+  let raf;
+  const tick = () => { draw(); if (!v.paused) raf = requestAnimationFrame(tick); };
+  const seekTo = (t) => { v.currentTime = clamp(t, 0, length()); draw(); };
+  const toggle = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); };
+  const toggleMute = () => { if (v.muted || !v.volume) { v.muted = false; if (!v.volume) v.volume = 1; } else v.muted = true; };
+  const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const fullscreen = () => {
+    if (fsElement()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    const request = vp.requestFullscreen || vp.webkitRequestFullscreen;
+    if (request) return request.call(vp);
+    // iPhone: only the video itself goes full screen, and only after its metadata has loaded.
+    if (v.readyState) return v.webkitEnterFullscreen?.();
+    v.addEventListener('loadedmetadata', () => v.webkitEnterFullscreen?.(), { once: true }); toggle();
+  };
+
+  // On the first play the whole player scrolls into view: on most screens it starts partly below the fold.
+  const start = () => {
+    if (vp.classList.contains('started')) return;
+    const fromBig = document.activeElement === big;
+    vp.classList.add('started'); if (fromBig) playBtn.focus({ preventScroll: true }); // the big button is gone
+    vp.closest('figure').scrollIntoView({ block: 'nearest' });
+  };
+  const state = () => { playBtn.classList.toggle('on', !v.paused); playBtn.setAttribute('aria-label', v.paused ? 'Play' : 'Pause'); wake(); };
+  v.addEventListener('play', () => { start(); state(); cancelAnimationFrame(raf); tick(); });
+  v.addEventListener('pause', state);
+  v.addEventListener('seeking', () => { start(); draw(); });
+  for (const type of ['timeupdate', 'durationchange']) v.addEventListener(type, draw);
+  v.addEventListener('volumechange', () => {
+    const off = v.muted || !v.volume;
+    vol.value = off ? 0 : v.volume; mute.classList.toggle('on', off); mute.setAttribute('aria-label', off ? 'Unmute' : 'Mute');
+  });
+  v.addEventListener('error', () => {
+    vp.classList.remove('js', 'idle'); v.controls = true;
+    vp.closest('figure').querySelector('.vp-note').innerHTML = 'The video did not load. <a href="demo.mp4">Open the video file</a>';
+  });
+  for (const type of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(type, () => {
+    const on = fsElement() === vp; vp.classList.toggle('full', on); fs.classList.toggle('on', on); fs.setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); wake();
+  });
+
+  big.addEventListener('click', toggle);
+  playBtn.addEventListener('click', toggle);
+  v.addEventListener('click', () => { if (!wakeTap) toggle(); });
+  mute.addEventListener('click', toggleMute);
+  fs.addEventListener('click', fullscreen);
+  // Safari does not focus a clicked button: keep focus in the player, so Space goes to the video.
+  vp.addEventListener('click', () => { if (!vp.contains(document.activeElement)) vp.focus({ preventScroll: true }); });
+  vol.addEventListener('input', () => { v.volume = Number(vol.value); v.muted = !v.volume; });
+  // iOS ignores volume changes, so the slider would do nothing there.
+  v.volume = 0.5; if (v.volume !== 0.5) vol.hidden = true; v.volume = 1;
+
+  const point = (e) => {
+    const r = seek.getBoundingClientRect(), t = clamp((e.clientX - r.left) / r.width, 0, 1) * length();
+    tip.textContent = fmt(t); tip.style.left = `${clamp(e.clientX - r.left, 20, r.width - 20)}px`; seek.classList.add('tipping');
+    if (scrubbing) seekTo(t);
+  };
+  seek.addEventListener('pointerdown', (e) => { if (e.button) return; scrubbing = true; seek.setPointerCapture(e.pointerId); point(e); });
+  seek.addEventListener('pointermove', point);
+  seek.addEventListener('pointerleave', () => { if (!scrubbing) seek.classList.remove('tipping'); });
+  seek.addEventListener('lostpointercapture', () => { scrubbing = false; seek.classList.remove('tipping'); wake(); });
+
+  // Keys work only while focus is inside the player. Space plays or pauses even on a button; Enter presses the button.
+  vp.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    wake();
+    const slider = e.target === seek && { ArrowDown: -5, ArrowUp: 5, Home: -Infinity, End: Infinity };
+    const step = { ArrowLeft: -5, ArrowRight: 5, ...slider }[e.code];
+    if (e.code === 'Space' || e.code === 'KeyK') { if (!e.repeat) toggle(); }
+    else if (e.code === 'KeyM') { if (!e.repeat) toggleMute(); }
+    else if (e.code === 'KeyF') { if (!e.repeat) fullscreen(); }
+    else if (step !== undefined && e.target !== vol) seekTo(v.currentTime + step);
+    else return;
+    e.preventDefault();
+  });
+  vp.addEventListener('keyup', (e) => { if (e.code === 'Space') e.preventDefault(); });
+})();
+</script>
 
 <script>
 // Fill in before publishing; an empty link hides its line.
@@ -1355,11 +1579,15 @@ const LINKS = {
     pos.textContent = '1:1';
     play.setAttribute('aria-pressed', 'false'); play.classList.remove('on'); play.querySelector('span').textContent = 'Play';
   };
+  const video = document.querySelector('#vp video');
+  video.addEventListener('play', stop);
   play.addEventListener('click', async () => {
     if (playing) return stop();
+    video.pause();
     clearTimeout(sleep);
     if (!ctx) ctx = new AudioContext();
     await ctx.resume();
+    if (!video.paused) return;
     if (rig) rig.dispose();
     rig = makeRig(ctx);
     t0 = ctx.currentTime + 0.06; nextStep = 0; playing = true;
@@ -1367,7 +1595,7 @@ const LINKS = {
     head.setAttribute('opacity', 0.9); plHead.setAttribute('opacity', 0.9);
     play.setAttribute('aria-pressed', 'true'); play.classList.add('on'); play.querySelector('span').textContent = 'Stop';
   });
-  const editable = (e) => e.target.closest('input, textarea, select, [contenteditable], .fb');
+  const editable = (e) => e.target.closest('input, textarea, select, [contenteditable], .fb, .vp');
   addEventListener('keydown', (e) => { if (e.code !== 'Space' || editable(e) || e.ctrlKey || e.metaKey || e.altKey) return; e.preventDefault(); if (!e.repeat) play.click(); });
   addEventListener('keyup', (e) => { if (e.code === 'Space' && !editable(e)) e.preventDefault(); });
   // Demo volume: 100% is the mixed level; the exponent follows perceived loudness, so 50% sounds half as loud (−10 dB).
