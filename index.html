@@ -485,17 +485,17 @@ ul.acts { margin: 0; padding-left: 18px; }
 ul.acts li { margin: 4px 0; }
 .fb-body:focus-within { box-shadow: inset 0 0 0 2px var(--you); }
 @media (pointer: coarse) { .pick button, .tracksw button, .copy { min-height: 44px; } .clients button { min-height: 44px; } }
-/* Demo video: a narrower window than the studio below, with its transport under the picture */
-.vid { max-width: 880px; margin: 40px 0 0; scroll-margin: 76px 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 40px 80px -40px #000; }
+/* Demo video: as wide as the studio below; its transport shows under the picture after the first play */
+.vid { margin: 40px 0 0; scroll-margin: 76px 0 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 40px 80px -40px #000; }
 .vid figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--dim); }
 .vp { position: relative; background: var(--bg); container-type: inline-size; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .vp-screen { position: relative; aspect-ratio: 16 / 9; }
 .vp video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .vp.js video { cursor: pointer; }
 .vp:focus-visible { outline: 2px solid var(--you); outline-offset: -2px; }
-.vp:not(.js) .vp-big, .vp:not(.js) .vp-bar, .vp.started .vp-big { display: none; }
-/* The button sits above the poster's title (the title starts at 38% of the picture) */
-.vp-big { position: absolute; left: 50%; top: 19%; translate: -50% -50%; display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; padding: 17px 26px; border: 0; border-radius: 14px; background: var(--green); color: #052016; font: 650 18px/1 'Geist', system-ui, sans-serif; box-shadow: 0 0 0 7px #0f1117a6, 0 20px 50px -10px #000; cursor: pointer; }
+.vp:not(.js) .vp-big, .vp:not(.js) .vp-bar, .vp:not(.started) .vp-bar, .vp.started .vp-big { display: none; }
+/* The poster keeps its centre free for this button (its title ends at 34% of the picture) */
+.vp-big { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; padding: 17px 26px; border: 0; border-radius: 14px; background: var(--green); color: #052016; font: 650 18px/1 'Geist', system-ui, sans-serif; box-shadow: 0 0 0 7px #0f1117a6, 0 20px 50px -10px #000; cursor: pointer; }
 .vp-big:hover { background: #45e3a3; }
 .vp-big svg { width: 14px; height: 14px; }
 .vp-big span { font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -505,7 +505,7 @@ ul.acts li { margin: 4px 0; }
 .vp-bar button svg { width: 20px; height: 20px; }
 .vp-bar .vp-play { background: var(--green); color: #052016; }
 .vp-bar .vp-play:hover { background: #45e3a3; }
-.vp:not(.started) .vp-play, .vp-bar .vp-play.on { background: var(--panel); color: var(--text); box-shadow: 0 0 0 1px var(--line) inset; }
+.vp-bar .vp-play.on { background: var(--panel); color: var(--text); box-shadow: 0 0 0 1px var(--line) inset; }
 .vp-bar button .b, .vp-bar button.on .a { display: none; }
 .vp-bar button.on .b { display: block; }
 .vp-time { flex: none; background: #10131a; border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; font-size: 13px; line-height: 1.3; color: var(--dim); font-variant-numeric: tabular-nums; }
