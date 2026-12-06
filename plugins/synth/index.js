@@ -1,0 +1,1 @@
+import{i as t}from"../assets/instrument-DifZcFjI.js";import"../assets/list-Bp65Ix37.js";import"../assets/effects-CCYO_WBO.js";import"../assets/instrumentView-D35AcdYl.js";import"../assets/wamNode-DQNdVBu2.js";const n=t("synth");export{n as default};

@@ -1,0 +1,1 @@
+import{f as m}from"../assets/fx-BBIF-nW1.js";import"../assets/list-Bp65Ix37.js";import"../assets/effects-CCYO_WBO.js";import"../assets/fxCore-CVTsIdhC.js";import"../assets/wamNode-DQNdVBu2.js";const a=m("amp");export{a as default};

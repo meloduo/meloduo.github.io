@@ -161,11 +161,9 @@ ol.steps p { color: var(--dim); margin: 0; }
 .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 36px; }
 .inst { position: relative; border-radius: 16px; padding: 22px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; transition: border-color .2s, transform .2s; }
 .inst:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--line)); }
-.inst::after { content: ''; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 30%, transparent), transparent); }
 .inst .chip { display: inline-block; width: 12px; height: 12px; border-radius: 4px; background: var(--c); margin-right: 8px; vertical-align: 0; }
 .inst p { color: var(--dim); margin: 0; font-size: 15px; }
 .inst.soon { background: transparent; border-style: dashed; }
-.inst.soon::after { display: none; }
 .lists { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 44px; }
 .lists ul { margin: 0; padding-left: 18px; color: var(--soft); }
 .lists li { margin: 4px 0; }
@@ -578,11 +576,12 @@ ul.acts li { margin: 4px 0; }
     </a>
     <nav class="links" aria-label="Sections">
       <a class="hide-sm" href="#inside">Studio</a>
+      <a class="hide-sm" href="plugins/">Plugins</a>
       <a class="hide-sm" href="#setup">Connect</a>
       <a class="hide-sm" href="#privacy">Privacy</a>
       <a class="hide-sm" href="#roadmap">Next</a>
       <a class="hide-sm" href="#talk">Write to me</a>
-      <details class="jump"><summary>Sections</summary><div><a href="#try">Demo</a><a href="#why">Compare</a><a href="#inside">Studio</a><a href="#setup">Connect</a><a href="#privacy">Privacy</a><a href="#roadmap">Next</a><a href="#talk">Write to me</a><a href="#limits">Know before you start</a></div></details>
+      <details class="jump"><summary>Sections</summary><div><a href="#try">Demo</a><a href="#why">Compare</a><a href="#inside">Studio</a><a href="plugins/">Plugins</a><a href="#setup">Connect</a><a href="#privacy">Privacy</a><a href="#roadmap">Next</a><a href="#talk">Write to me</a><a href="#limits">Know before you start</a></div></details>
       <a class="pill open-app" href="app/">Open the app</a>
       <button class="pill share" type="button">Send link</button>
     </nav>
@@ -738,15 +737,16 @@ ul.acts li { margin: 4px 0; }
 
   <section class="wrap" id="inside">
     <h2>What is in the studio</h2>
-    <p class="prose dim">The agent uses the same studio you do. What it makes is a real project: notes you can move, sounds you can tweak, a mix you can rebalance.</p>
+    <p class="prose dim">The agent uses the same studio you do, so what it makes is a real project that you can change note by note.</p>
     <div class="shelf">
       <div class="inst" style="--c: var(--you)"><h3><span class="chip"></span>Meloduo Synth</h3><p>Oscillators, wavetables, filters, modulation, an arpeggiator and presets.</p></div>
       <div class="inst" style="--c: var(--teal)"><h3><span class="chip"></span>Drums</h3><p>Acoustic and electronic engines with ready kits and a step sequencer.</p></div>
       <div class="inst" style="--c: var(--green)"><h3><span class="chip"></span>Guitar</h3><p>Guitar and bass voices with strums, golpe and rasgueado, rhythm lines per bar, amp models, cabinets and pedals.</p></div>
       <div class="inst" style="--c: var(--violet)"><h3><span class="chip"></span>808</h3><p>A melodic 808 with glide, drive and presence.</p></div>
       <div class="inst" style="--c: #7cc4ff"><h3><span class="chip"></span>Sampler</h3><p>Your own audio: import it, stretch it to the tempo, slice breaks and vocals.</p></div>
-      <div class="inst soon" style="--c: var(--dim)"><h3>More on the way</h3><p>New instruments and effects, deeper versions of these.</p></div>
+      <div class="inst soon" style="--c: var(--dim)"><h3>More on the way</h3><p>Next in line: an auto filter and a multiband compressor.</p></div>
     </div>
+    <p class="prose dim" style="margin: 20px 0 0">Try them one at a time: the synth, 808, guitar, drums and 15 effects each have <a href="plugins/">a page of their own</a>, with no project to set up.</p>
     <div class="shows">
       <div class="show strum">
         <div class="strum-text">
@@ -833,7 +833,7 @@ ul.acts li { margin: 4px 0; }
     <div class="setup">
       <div>
         <h2>Connect your agent</h2>
-        <p class="dim open-app">Want to try the studio first? <a href="app/">Open the app</a>: it works without an agent.</p>
+        <p class="dim open-app">The studio works without an agent too: <a href="app/">open the app</a> to try it first.</p>
         <p class="dim">For the agent you need Node.js 20 or newer and any MCP client. The bridge runs on your computer and talks only to the Meloduo tab. <a href="#privacy">What leaves your computer</a>.</p>
       </div>
       <ol class="how">
@@ -888,8 +888,8 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
         <h2>Tell me what to build</h2>
         <p class="dim">Meloduo is my personal project. I read every message, and they change the order of the roadmap.</p>
         <p class="dim">No account needed. Leave your email if you want a reply.</p>
-        <p class="dim small" hidden>Have two minutes? <a data-link="survey">Take the survey</a>.</p>
-        <p class="dim small" hidden>Want news about new instruments and releases? <a data-link="updates">Get updates</a>.</p>
+        <p class="dim small" hidden>The <a data-link="survey">survey</a> takes two minutes.</p>
+        <p class="dim small" hidden>To hear about new instruments and releases, <a data-link="updates">get updates</a>.</p>
         <p class="dim small">Developers can also open an <a data-link="bug" href="https://github.com/meloduo/meloduo-agent/issues/new">issue on GitHub</a>.</p>
       </div>
       <form class="fb" id="fb" novalidate>
@@ -905,7 +905,7 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
         <div class="fb-write">
           <div class="fb-body">
             <label for="fb-msg" id="fb-label">What happened, and what did you expect?</label>
-            <textarea id="fb-msg" name="message" maxlength="4000" placeholder="I undid the agent's turn and the bass went silent…"></textarea>
+            <textarea id="fb-msg" name="message" maxlength="4000" placeholder="The steps that lead to it, if you know them…"></textarea>
             <p class="fb-err" id="fb-err" role="alert" hidden></p>
           </div>
           <div class="fb-foot">
@@ -950,7 +950,7 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
       <details><summary>Is it free?</summary><p>Yes. You pay only for your own AI agent, if it is a paid one.</p></details>
       <details><summary>Does the agent make the whole song for me?</summary><p>It can take a track from an idea to a master, but it works step by step in your project. You can stop it, edit its work, or undo its latest turn.</p></details>
       <details><summary>Which agents work?</summary><p>Any client that speaks MCP. I test with Claude Code and Cline. The skills are plain SKILL.md folders, so other clients that read skills can use them too.</p></details>
-      <details><summary>How is this different from MCP bridges for desktop DAWs?</summary><p>There is no DAW to buy or install: the studio runs in your browser. The agent edits the project open in your tab, so you see each change as it lands, with its reason, and one click undoes its whole turn. It cannot hear, so it renders the track and reads loudness, peaks and the spectrum before it decides.</p></details>
+      <details><summary>How is this different from MCP bridges for desktop DAWs?</summary><p>Those bridges add an agent to a desktop DAW you already own, and they have to keep up with its scripting API. In Meloduo the agent tools come from the studio itself, so a new feature reaches the agent in the same release.</p></details>
       <details><summary>Does Meloduo send my music anywhere?</summary><p>Only if you choose to. Meloduo has no server. Only your own agent sees the project state and render numbers, and sends them to the AI provider you chose. A problem report from the app includes your project file only if you attach it. Audio never leaves your computer.</p></details>
     </div>
   </section>
@@ -968,11 +968,11 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
 <footer>
   <div class="wrap">
     <div>
-      <p>Meloduo is a personal project, still in progress. Updated 1 December 2026.</p>
+      <p>Meloduo is a personal project, still in progress. Updated 6 December 2026.</p>
       <p class="credits">Built with React (MIT), Web Audio Modules (MIT), lamejs for MP3 export (LGPL-3.0), Signalsmith Stretch (MIT) and the Geist font (SIL OFL 1.1): <a href="licenses.txt">licenses</a>. Claude Code, Cursor, VS Code, Codex and other product names here are trademarks of their owners; Meloduo is not affiliated with them.</p>
       <p class="credits">© 2026 Ilya Shumchenko</p>
     </div>
-    <div class="foot-links"><a href="engineering.html">About the author</a><a href="https://github.com/meloduo/meloduo-agent">Bridge and skills on GitHub</a><a href="privacy.html">Privacy</a><a data-link="contact" href="mailto:meloduo.demo@gmail.com">Contact</a></div>
+    <div class="foot-links"><a href="plugins/">Plugins</a><a href="engineering.html">About the author</a><a href="https://github.com/meloduo/meloduo-agent">Bridge and skills on GitHub</a><a href="privacy.html">Privacy</a><a data-link="contact" href="mailto:meloduo.demo@gmail.com">Contact</a></div>
   </div>
 </footer>
 
@@ -1110,7 +1110,7 @@ const LINKS = {
   const fb = document.getElementById('fb'), byId = (id) => document.getElementById(id);
   const msg = byId('fb-msg'), email = byId('fb-email'), lcd = byId('fb-lcd'), err = byId('fb-err'), send = fb.querySelector('.fb-send');
   const KINDS = {
-    Bug: ['--orange', 'What happened, and what did you expect?', "I undid the agent's turn and the bass went silent…", 'Bug'],
+    Bug: ['--orange', 'What happened, and what did you expect?', "The steps that lead to it, if you know them…", 'Bug'],
     Idea: ['--violet', 'What should Meloduo do?', 'A tape-stop effect the agent can throw on the last beat…', 'Idea'],
     Other: ['--teal', 'Your message', 'A question, a thought, or just hello', 'Something else'],
   };
