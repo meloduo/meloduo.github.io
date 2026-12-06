@@ -457,12 +457,12 @@ kbd { font: 600 11px/1 'Geist', system-ui, sans-serif; color: var(--soft); backg
   .fb-head { --x0: 18px; }
   section { padding-top: 80px; }
 }
-/* Touch-first devices cannot run the app: they get "send the link" instead of "open". */
+/* Phones cannot run the app: they get "send the link" instead of "open". Tablets and touch laptops open it. */
 button.share, .touch-note, .touch-only { display: none; }
 .share-msg { position: fixed; z-index: 20; left: 50%; bottom: 16px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); margin: 0; overflow-wrap: anywhere; font-size: 15px; }
 .share-url { user-select: all; }
 .share-msg:not(:empty) { padding: 10px 16px; background: var(--panel-2); border: 1px solid var(--you); border-radius: 10px; }
-@media (hover: none) and (pointer: coarse) {
+@media (hover: none) and (pointer: coarse) and (max-width: 1023px) and (max-height: 1023px) {
   .open-app { display: none; }
   .touch-only { display: inline; }
   button.share { display: inline-flex; }
@@ -598,7 +598,7 @@ ul.acts li { margin: 4px 0; }
       <a class="btn quiet" href="#setup">Connect an agent</a>
       <span class="note-free">A personal project. Free, no account. <a href="engineering.html">Why I made it</a></span>
     </div>
-    <p class="touch-note">Meloduo works on a computer, in Chrome or Edge. Phones and tablets are not supported yet.</p>
+    <p class="touch-note">Meloduo works in Chrome or Edge on a computer, touch screen included, and on a tablet in landscape. Phones are not supported yet.</p>
 
     <figure class="vid">
       <div class="vp" id="vp" role="group" aria-label="Demo video player">
@@ -940,7 +940,7 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
     <h2>Know before you start</h2>
     <ul class="limits">
       <li><b>A personal project.</b> Still in progress: expect rough edges, and tell me what breaks.</li>
-      <li><b>Desktop Chrome or Edge.</b> Firefox is in the automated tests; Safari may work but is not tested yet. Phones and tablets are not supported yet.</li>
+      <li><b>Chrome or Edge, on a computer or a tablet.</b> Touch works: tap, long-press for a menu, two fingers to scroll and zoom. Use a tablet in landscape; the AI agent needs a computer. Firefox is in the automated tests; Safari and iPad may work but are not tested yet. Phones are not supported yet.</li>
       <li><b>Your projects live in this browser.</b> There is no cloud copy, and clearing site data deletes them. Save a project file as a backup.</li>
       <li><b>No built-in chat.</b> Bring your own agent and its subscription.</li>
       <li><b>No accounts.</b> Your projects stay in this browser: see <a href="#privacy">what leaves your computer</a>.</li>
@@ -961,7 +961,7 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
       <a class="btn primary open-app" href="app/">Open the app</a>
       <button class="btn primary share" type="button">Send the link to your computer</button>
     </div>
-    <p class="touch-note">Meloduo works on a computer, in Chrome or Edge. Phones and tablets are not supported yet.</p>
+    <p class="touch-note">Meloduo works in Chrome or Edge on a computer, touch screen included, and on a tablet in landscape. Phones are not supported yet.</p>
   </section>
 </main>
 
@@ -1188,7 +1188,7 @@ const LINKS = {
   addEventListener('scroll', () => top.classList.toggle('scrolled', scrollY > 8), { passive: true });
 
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const touch = matchMedia('(hover: none) and (pointer: coarse)'); // same query as in the CSS
+  const touch = matchMedia('(hover: none) and (pointer: coarse) and (max-width: 1023px) and (max-height: 1023px)'); // same query as in the CSS
   const ns = 'http://www.w3.org/2000/svg';
   const el = (tag, attrs) => { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
 
