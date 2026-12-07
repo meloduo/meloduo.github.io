@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<title>Meloduo · OpenRouter sign-in</title>
+<body style="background:#111;color:#ddd;font:15px system-ui;padding:24px">
+<p id="m">Signing in…</p>
+<script>
+  const code = new URLSearchParams(location.search).get('code');
+  new BroadcastChannel('meloduo-openrouter').postMessage({ code });
+  document.getElementById('m').textContent = code ? 'Signed in. You can close this window and go back to Meloduo.' : 'OpenRouter did not return a code. Close this window and try again.';
+  if (code) setTimeout(() => close(), 800);
+</script>
+</body>
+</html>
