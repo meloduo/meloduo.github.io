@@ -1,1 +1,1 @@
-import{i as t}from"../assets/instrument-C4SpoWOk.js";import"../assets/list-CWw5z4tM.js";import"../assets/effects-1rRxB7dT.js";import"../assets/instrumentView-B5I0pPau.js";import"../assets/wamNode-BbGAulIt.js";const n=t("synth");export{n as default};
+import{i as t}from"../assets/instrument-D_6s22sM.js";import"../assets/list-CWw5z4tM.js";import"../assets/effects-CYPLDNPX.js";import"../assets/instrumentView-BoJmQBaO.js";import"../assets/wamNode-BbGAulIt.js";const n=t("synth");export{n as default};

@@ -5,7 +5,7 @@
 <meta name="google-site-verification" content="tbBEuJRsktVzKbs0zWNwHEaid8Tt6kUqgvfY365qU2o" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meloduo: a music studio you share with your AI agent</title>
-<meta name="description" content="A free music studio in your browser. Your AI agent writes notes, designs sounds and mixes in your open project, and one click undoes its whole turn.">
+<meta name="description" content="A free music studio in your browser. Chat with an AI agent in the app using your own key, or connect the AI app you already use. It writes notes, designs sounds and mixes in your open project, and one click undoes its whole turn.">
 <link rel="canonical" href="https://meloduo.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Meloduo">
@@ -563,6 +563,12 @@ ul.acts li { margin: 4px 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.chat-way { margin-top: 28px; padding: 22px 24px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+.chat-way ol.how { margin-top: 16px; gap: 14px; }
+.chat-way ol.how > li { color: var(--soft); }
+.flow .row.chat { margin-top: 30px; border-style: solid; border-color: transparent; }
+.ways-h { margin: 30px 0 4px; font-size: 22px; }
 </style>
 <script async src="/app/analytics.js"></script>
 </head>
@@ -591,7 +597,7 @@ ul.acts li { margin: 4px 0; }
 <main id="main" tabindex="-1">
   <div class="wrap hero">
     <h1>A music studio you share with your AI agent.</h1>
-    <p class="lede">Meloduo runs in your browser. Connect the AI agent you already use. It writes notes, shapes sounds and mixes in the project open in your tab, and says why for each change. One click undoes its whole turn.</p>
+    <p class="lede">Meloduo runs in your browser. Chat with an AI agent in the app using your own key, or connect the AI app you already use. It writes notes, shapes sounds and mixes in the project open in your tab, and says why for each change. One click undoes its whole turn.</p>
     <div class="actions">
       <a class="btn primary open-app" href="app/">Open the app</a>
       <button class="btn primary share" type="button">Send the link to your computer</button>
@@ -719,6 +725,7 @@ ul.acts li { margin: 4px 0; }
     </figure>
 
     <div class="works"><span>Tested with</span><b>Claude Code</b><b>Cline</b><span>· setup below for</span><b>Cursor</b><b>VS Code</b><b>Codex</b></div>
+    <div class="works"><span>Chat in the app with</span><b>OpenRouter</b><b>Anthropic</b><b>OpenAI</b><b>Google</b><span>or a local model in</span><b>Ollama</b></div>
   </div>
 
   <section class="wrap" id="why">
@@ -807,7 +814,7 @@ ul.acts li { margin: 4px 0; }
 
   <section class="wrap" id="privacy">
     <h2>How it connects, and what leaves your computer</h2>
-    <p class="prose dim">Meloduo has no server and no accounts. The studio runs in your browser. A small bridge on your computer links it to the agent you already use.</p>
+    <p class="prose dim">Meloduo has no server and no accounts. The studio runs in your browser. Its chat talks to your AI provider straight from the tab, with your key. Or a small bridge on your computer links the studio to the AI app you already use.</p>
     <div class="flow" aria-label="Your AI provider, your agent, the Meloduo bridge on your computer and the Meloduo tab">
       <div class="node cloud"><b>Your AI provider</b><span>Anthropic, OpenAI or another, chosen by you</span></div>
       <div class="link up" aria-hidden="true"><i></i></div>
@@ -819,6 +826,11 @@ ul.acts li { margin: 4px 0; }
         <div class="node you"><b>Meloduo tab</b><span>your project, in your browser</span></div>
       </div>
       <div class="local" aria-hidden="true">your computer</div>
+      <div class="row chat">
+        <div class="node you"><b>Chat in the Meloduo tab</b><span>your key stays in this browser</span></div>
+        <div class="link" aria-hidden="true"><i></i><em>HTTPS</em></div>
+        <div class="node cloud" style="margin:0;max-width:none"><b>Your AI provider</b><span>OpenRouter, Anthropic, OpenAI, Google, or Ollama on your computer</span></div>
+      </div>
     </div>
     <div class="privacy">
       <div><h3>Stays on your computer</h3><ul><li>Your projects, in this browser's storage</li><li>Your samples and exports</li><li>The audio: rendering and analysis run locally</li></ul></div>
@@ -832,10 +844,20 @@ ul.acts li { margin: 4px 0; }
   <section class="wrap" id="setup">
     <div class="setup">
       <div>
-        <h2>Connect your agent</h2>
+        <h2>Connect an agent</h2>
         <p class="dim open-app">The studio works without an agent too: <a href="app/">open the app</a> to try it first.</p>
-        <p class="dim">For the agent you need Node.js 20 or newer and any MCP client. The bridge runs on your computer and talks only to the Meloduo tab. <a href="#privacy">What leaves your computer</a>.</p>
+        <p class="dim">The chat in the app needs only a key from an AI provider. An AI app such as Claude Code needs Node.js 20 or newer and the bridge, which runs on your computer and talks only to the Meloduo tab. <a href="#privacy">What leaves your computer</a>.</p>
+        <div class="chat-way">
+          <h3>Chat in the app</h3>
+          <ol class="how">
+            <li><p style="margin:0"><a class="open-app" href="app/">Open Meloduo</a> and click <b>Connect agent</b> in the agent panel on the right.</p></li>
+            <li><p style="margin:0">Click <b>Set up the chat</b>. Sign in with OpenRouter, or paste a key from Anthropic, OpenAI or Google. Ollama runs free on your computer.</p></li>
+            <li><p style="margin:0">Ask in the Chat tab: “What is in my project?”</p></li>
+          </ol>
+          <p class="dim" style="margin:10px 0 0">You pay the provider for each message, and the Economy mode keeps messages small. Free models on OpenRouter have tight daily limits.</p>
+        </div>
       </div>
+      <div><h3 class="ways-h" style="margin-top:0">Connect your AI app</h3>
       <ol class="how">
         <li><h3>Add the bridge to your client</h3>
           <div class="clients" role="tablist" aria-label="MCP client">
@@ -869,7 +891,7 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
           <li>Click once anywhere in the tab, so the browser allows sound.</li>
           <li>Ask your agent: “What is in my project?”</li>
         </ul></li>
-      </ol>
+      </ol></div>
     </div>
   </section>
 
@@ -947,11 +969,11 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
       <li><b>No VST plugins yet.</b> Browsers cannot run them. Web plugins in the WAM 2.0 format load in the mixer.</li>
     </ul>
     <div style="margin-top:44px">
-      <details><summary>Is it free?</summary><p>Yes. You pay only for your own AI agent, if it is a paid one.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. You pay only for the AI: your AI app's plan, or the provider's price per message in the chat. OpenRouter also has free models with daily limits.</p></details>
       <details><summary>Does the agent make the whole song for me?</summary><p>It can take a track from an idea to a master, but it works step by step in your project. You can stop it, edit its work, or undo its latest turn.</p></details>
-      <details><summary>Which agents work?</summary><p>Any client that speaks MCP. I test with Claude Code and Cline. The skills are plain SKILL.md folders, so other clients that read skills can use them too.</p></details>
+      <details><summary>Which agents work?</summary><p>In the app, the chat runs a model from OpenRouter, Anthropic, OpenAI or Google with your key, or a local one in Ollama. Outside it, any client that speaks MCP. I test with Claude Code and Cline. The skills are plain SKILL.md folders, so other clients that read skills can use them too.</p></details>
       <details><summary>How is this different from MCP bridges for desktop DAWs?</summary><p>Those bridges add an agent to a desktop DAW you already own, and they have to keep up with its scripting API. In Meloduo the agent tools come from the studio itself, so a new feature reaches the agent in the same release.</p></details>
-      <details><summary>Does Meloduo send my music anywhere?</summary><p>Only if you choose to. Meloduo has no server. Only your own agent sees the project state and render numbers, and sends them to the AI provider you chose. A problem report from the app includes your project file only if you attach it. Audio never leaves your computer.</p></details>
+      <details><summary>Does Meloduo send my music anywhere?</summary><p>Only if you choose to. Meloduo has no server. The project state and render numbers go only to the AI provider you chose: from your AI app, or straight from the tab when you use the chat. A problem report from the app includes your project file only if you attach it. Audio never leaves your computer.</p></details>
     </div>
   </section>
 
