@@ -1,1 +1,1 @@
-import{i as t}from"../assets/instrument-D_6s22sM.js";import"../assets/list-CWw5z4tM.js";import"../assets/effects-CYPLDNPX.js";import"../assets/instrumentView-BoJmQBaO.js";import"../assets/wamNode-BbGAulIt.js";const s=t("drums");export{s as default};
+import{i as t}from"../assets/instrument-C6Q-XhFU.js";import"../assets/list-cc9QDWAy.js";import"../assets/effects-hx3cH7Gh.js";import"../assets/instrumentView-CBfO2i3L.js";import"../assets/wamNode-uGPN1dF1.js";const s=t("drums");export{s as default};
