@@ -79,18 +79,33 @@ dialog img { display: block; max-width: 96vw; max-height: 94vh; }
   <h2>How I worked with the agent</h2>
   <p>It took many sessions, not one prompt. Claude Code wrote the code. I decided what to build, set the rules and tested the result.</p>
 
-  <p>In practice this was context, prompt and harness engineering. A short rules file loads into every session, and the agent reads the note on an area before changing it. Big features started with research, a written spec and a plan. Type checks and tests catch regressions. In test sessions an agent made tracks through MCP, and the problems it ran into became the next fixes.</p>
+  <p>In practice this was context, prompt and harness engineering. A short rules file loads into every session, and the agent reads the note on an area before changing it. Big features started with research, a written spec and a plan. Type checks and tests catch regressions.</p>
+
+  <p>As the project grew, I spent less time on prompts and more on how the agents work together. One coordinating session plans the work and starts a parallel session for each area: the 808, the lead guitar, the synth, UI bugs, test tracks. Each session runs its own team of subagents, and I picked a model for each role by cost and difficulty: a fast one writes code from a written brief, a stronger one reviews every step before the next starts, and the strongest one does research and makes the hard calls. A smaller model searches the code.</p>
+
+  <p>Every brief states what done looks like and what the agent must not touch. The sessions share one git checkout, so each commits only its own files, and the coordinating session assigns each new project-format version before work starts, so two areas never claim the same number. A memory folder carries decisions from one session to the next, and a knowledge graph of both repositories answers questions about the code without reading every file.</p>
+
+  <p>The last check is mine: I listen to each result and say in plain words what is wrong.</p>
+
+  <h2>How the agent checked its own sounds</h2>
+  <p>The agent cannot hear, so it worked from pictures and numbers. For each instrument a script rendered every preset on a few notes and lengths, drew spectrograms, and measured level, attack, aliasing, DC offset and stereo width.</p>
+
+  <p>The same three roles did the work. The strongest model read the spectrograms role by role, compared them with what a good commercial synth gives for that role, and ranked what made a sound cheap. A faster model wrote the fixes one at a time, and a third reviewed each change before the next began. After every round the whole library was rendered and scored again, and no preset was allowed to get quieter.</p>
+
+  <p>The synth took three rounds. The first fixed hygiene: DC offset, aliasing in the wavetables, zipper noise in the filter. The sound got cleaner, but the score barely moved, because the synth still sounded plastic: the unison looped, repeated notes were identical, and the filter resonance was a clean sine. The next two rounds added what analog gear does by accident: slow drift per voice, soft saturation, resonance that saturates, RC-shaped envelopes, and a tone that opens up when you play harder. On the reviewing model's 10-point scale, the same set of renders went from 4.5 to about 7.4.</p>
+
+  <p>Between rounds an agent made a full track through MCP. The problems it ran into, such as drive that changed the volume and leads that all sounded alike, became the next round. Then I listened. The lead guitar and the 808 went through the same loop.</p>
 
   <h2>How it works</h2>
 
   <h3>The agent</h3>
-  <p>Meloduo has no AI of its own. You bring yours: an AI app over MCP, or the chat in the app with your own key from a provider. MCP (Model Context Protocol) is an open standard that lets AI apps such as Claude Code use tools. A small bridge on your computer connects the agent to the browser tab. The tab offers more than 60 tools for notes, instruments, the mixer, effects and rendering. It checks every call and applies it to the project you see. Each edit the agent makes applies fully or not at all, and Ctrl+Z undoes it as one step. If the project changed since the agent last looked, its next edit is rejected once with a list of the changes, so it sees them before editing again. The agent cannot hear, so it renders the track and reads loudness, peaks and the spectrum.</p>
+  <p>Meloduo has no AI of its own. You bring yours: an AI app over MCP, or the chat in the app with your own key from a provider. MCP (Model Context Protocol) is an open standard that lets AI apps such as Claude Code use tools. A small bridge on your computer connects the agent to the browser tab. The tab offers 67 tools for notes, instruments, the mixer, effects and rendering, and the bridge serves 131 short guides with producer know-how. It checks every call and applies it to the project you see. Each edit the agent makes applies fully or not at all, and Ctrl+Z undoes it as one step. If the project changed since the agent last looked, its next edit is rejected once with a list of the changes, so it sees them before editing again. The agent cannot hear, so it renders the track and reads loudness, peaks and the spectrum.</p>
 
   <h3>The frontend</h3>
   <p>The app is React and TypeScript. The core with the project, the commands and undo has no DOM, so tests run it without a browser. The playlist and the piano roll are drawn on Canvas.</p>
 
   <h3>The scheduler</h3>
-  <p>Browser timers are imprecise and slow down in a background tab. So a Web Worker only wakes the main thread every 25 ms. The scheduler then looks 150 ms ahead, plus the audio buffer, and gives every note an exact time on the audio clock. It is plain TypeScript with no audio inside. When a loop ends within those 150 ms, the scheduler splits the window at that point.</p>
+  <p>Browser timers are imprecise and slow down in a background tab. So a Web Worker wakes the main thread every 25 ms. The scheduler then looks 150 ms ahead, plus the audio buffer, and gives every note an exact time on the audio clock. It is plain TypeScript with no audio inside. When a loop ends within those 150 ms, the scheduler splits the window at that point.</p>
 
   <h3>The audio pipeline</h3>
   <p class="path">scheduler → instrument → channel effects → sends and buses → master → speakers</p>
@@ -103,6 +118,8 @@ dialog img { display: block; max-width: 96vw; max-height: 94vh; }
     <li>Acoustic drums: modal synthesis.</li>
     <li>Reverb: a feedback delay network with 8 or 16 lines.</li>
     <li>Guitar amp: antiderivative antialiasing with 4× oversampling.</li>
+    <li>Synth: drift per voice, saturation with antiderivative antialiasing, polyBLEP hard sync.</li>
+    <li>808: a parallel harmonics layer above 200 Hz that follows the tone and drive.</li>
     <li>Limiter: looks 2 ms ahead at the true peak.</li>
   </ul>
 
