@@ -1,8 +1,8 @@
 # Meloduo
 
-> A free music studio (DAW) in the browser. An external AI agent, any MCP client, edits the project open in the user's tab. The user sees every edit with its reason, and one click undoes the agent's whole turn.
+> A free browser DAW you share with your AI agent. One click undoes its whole turn. An external AI agent, any MCP client, edits the project open in the user's tab. The user sees every edit with its reason.
 
-A personal project, still in progress. Desktop Chrome or Edge; phones and tablets are not supported yet. No account and no server: projects stay in the browser. The agent cannot hear: it renders the track and reads loudness, peaks, the spectrum and warnings.
+A personal project, still in progress. Chrome or Edge on a computer, touch screen included, or on a tablet in landscape. An AI app over MCP needs a computer. Phones are not supported yet. No account and no server: projects stay in the browser. The agent cannot hear: it renders the track and reads loudness, peaks, the spectrum and warnings.
 
 ## Connect an agent
 

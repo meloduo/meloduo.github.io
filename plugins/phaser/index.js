@@ -1,1 +1,1 @@
-import{f as o}from"../assets/fx-YNF0TRw_.js";import"../assets/list-cc9QDWAy.js";import"../assets/effects-UP86h9hf.js";import"../assets/fxCore-BVDYnC7Z.js";import"../assets/wamNode-uGPN1dF1.js";const a=o("phaser");export{a as default};
+import{f as o}from"../assets/fx-CXF3s8VO.js";import"../assets/list-cc9QDWAy.js";import"../assets/effects-CaKWg-xb.js";import"../assets/fxCore-BHpFgErt.js";import"../assets/wamNode-Dol1hbDL.js";const a=o("phaser");export{a as default};

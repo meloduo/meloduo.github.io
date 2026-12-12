@@ -5,7 +5,7 @@
 <meta name="google-site-verification" content="tbBEuJRsktVzKbs0zWNwHEaid8Tt6kUqgvfY365qU2o" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meloduo: a music studio you share with your AI agent</title>
-<meta name="description" content="A free music studio in your browser. Chat with an AI agent in the app using your own key, or connect the AI app you already use. It writes notes, designs sounds and mixes in your open project, and one click undoes its whole turn.">
+<meta name="description" content="Meloduo is a free music studio (DAW) in your browser: channel rack, piano roll, playlist, mixer. Connect any MCP client, or chat in the app with your own key. The agent writes notes, designs sounds and mixes in your open tab and says why for each edit. One click undoes its whole turn.">
 <link rel="canonical" href="https://meloduo.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Meloduo">
@@ -850,7 +850,7 @@ ul.acts li { margin: 4px 0; }
         <div class="chat-way">
           <h3>Chat in the app</h3>
           <ol class="how">
-            <li><p style="margin:0"><a class="open-app" href="app/">Open Meloduo</a> and click <b>Connect agent</b> in the agent panel on the right.</p></li>
+            <li><p style="margin:0"><a class="open-app" href="app/">Open Meloduo</a> and click <b>Connect an AI</b> in the agent panel on the right, then pick your app (for example Claude Code).</p></li>
             <li><p style="margin:0">Click <b>Set up the chat</b>. Sign in with OpenRouter, or paste a key from Anthropic, OpenAI or Google. Ollama runs free on your computer.</p></li>
             <li><p style="margin:0">Ask in the Chat tab: “What is in my project?”</p></li>
           </ol>
@@ -887,7 +887,7 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
         <li><h3>Add the skills</h3><p class="dim">Four skills and more than 100 short producer guides: a track from an idea to a master in ten stages, sound design by trying variants, mixing and mastering. Copy the four <code>skills</code> folders into your client's skills folder; the skills load the guides through the bridge (<code>get_guide</code>), so no other files are needed. A client without skills can read <code>SKILL.md</code> as instructions.</p><p><a class="btn quiet small" data-link="skills" href="https://github.com/meloduo/meloduo-agent/tree/main/skills">Get the skills on GitHub</a></p></li>
         <li><h3>Start a new session, connect and ask</h3><ul class="dim acts">
           <li>Start a new chat or session in your client. The first start downloads the bridge and can take a minute.</li>
-          <li><a class="open-app" href="app/">Open Meloduo</a><span class="touch-only">Open Meloduo on your computer</span> and click <b>Connect agent</b> in the agent panel on the right. Allow access to local devices if the browser asks.</li>
+          <li><a class="open-app" href="app/">Open Meloduo</a><span class="touch-only">Open Meloduo on your computer</span> and click <b>Connect an AI</b> in the agent panel on the right, then pick your app (for example Claude Code). Allow access to local devices if the browser asks.</li>
           <li>Click once anywhere in the tab, so the browser allows sound.</li>
           <li>Ask your agent: “What is in my project?”</li>
         </ul></li>
@@ -990,7 +990,7 @@ args = ["-y", "@meloduo/mcp"]</code></pre></div>
 <footer>
   <div class="wrap">
     <div>
-      <p>Meloduo is a personal project, still in progress. Updated 6 December 2026.</p>
+      <p>Meloduo is a personal project, still in progress.</p>
       <p class="credits">Built with React (MIT), Web Audio Modules (MIT), lamejs for MP3 export (LGPL-3.0), Signalsmith Stretch (MIT) and the Geist font (SIL OFL 1.1): <a href="licenses.txt">licenses</a>. Claude Code, Cursor, VS Code, Codex and other product names here are trademarks of their owners; Meloduo is not affiliated with them.</p>
       <p class="credits">© 2026 Ilya Shumchenko</p>
     </div>
